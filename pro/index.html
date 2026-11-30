@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Echafo Pro — Échafaudage pour artisans, monté à la date prévue</title>
+<meta name="description" content="Espace pro Echafo : devis express d'échafaudage pour artisans du bâtiment. Votre SIRET suffit, prix au m², date de montage ferme, autorisation de voirie gérée.">
+<link rel="canonical" href="https://echafo.fr/pro/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/echafo.css">
+<style>
+.pro-tag{background:var(--yel);color:var(--yel-ink);font-size:16px;padding:2px 8px;border-radius:6px;letter-spacing:.8px}
+.nav-alt{color:#cfd5e4;font-size:14px;text-decoration:none;white-space:nowrap}
+.nav-alt:hover{color:#fff;text-decoration:underline}
+.nav-r{display:flex;align-items:center;gap:18px}
+@media (max-width:480px){.nav .btn{display:none}}
+.engage{list-style:none;margin:0;padding:24px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;display:grid;gap:16px;font-size:15.5px;color:#e6e9f2;line-height:1.45}
+.engage li{display:flex;gap:10px}.engage b{color:#fff}.engage svg{flex:none;color:var(--yel);margin-top:2px}
+.siret-res{display:none;margin-top:14px;max-width:600px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px 16px;font-size:15px;color:#e6e9f2}
+.siret-res.show{display:block}
+.siret-res b{color:#fff;font-size:17px}
+.siret-res .ok{color:#5fd08f;font-weight:600;font-size:13px;display:flex;gap:6px;align-items:center;margin-bottom:4px}
+.siret-res .btn{margin-top:12px}
+.mets{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.mets .opt{padding:16px}
+.mets .opt b{font-family:var(--head);font-size:22px;text-transform:uppercase}
+.ck-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.voirie-ck{background:var(--yel-soft);border:1px solid #f0d47e;border-radius:12px;padding:12px 14px;color:var(--ink)}
+.recap-m{background:var(--navy);color:#fff;border-radius:16px;padding:18px;margin-bottom:16px}
+.recap-m .lv:first-of-type{border-top:0}
+@media (min-width:981px){.recap-m{display:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap nav">
+    <a class="logo" href="/pro/" aria-label="Echafo Pro, accueil">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="2" width="3.5" height="26" fill="#ffb800"/><rect x="23.5" y="2" width="3.5" height="26" fill="#ffb800"/><rect x="3" y="8" width="24" height="3" fill="#fff"/><rect x="3" y="17" width="24" height="3" fill="#fff"/><path d="M6.5 11 23.5 17" stroke="#fff" stroke-width="1.8"/><path d="M6.5 20 23.5 26" stroke="#fff" stroke-width="1.8"/></svg>
+      Echafo <span class="pro-tag">PRO</span>
+    </a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="#metiers">Métiers</a><a href="#devis">Devis</a><a href="#faq">Questions</a>
+    </nav>
+    <div class="nav-r"><a class="nav-alt" href="/">Particulier ? echafo.fr</a><a class="btn yel" href="#top">Démarrer un devis</a></div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow" style="color:var(--yel)">Artisans du bâtiment · Couvreurs · Façadiers · Peintres · ITE · Maçons</div>
+      <h1 style="margin-top:10px">Votre échafaudage monté <em>à la date prévue</em>.</h1>
+      <p class="sub">Devis express au m². Pas de compte, pas de mot de passe : votre SIRET suffit.</p>
+      <form class="hero-form" id="siretForm" autocomplete="off">
+        <div class="ac-wrap">
+          <svg class="pin-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h6M7 14h10"/></svg>
+          <input type="text" id="siretInput" inputmode="numeric" placeholder="SIRET ou SIREN de votre entreprise" aria-label="SIRET ou SIREN de votre entreprise">
+        </div>
+        <button class="btn yel" type="submit">Démarrer un devis →</button>
+      </form>
+      <div class="hero-msg" id="siretMsg"></div>
+      <div class="siret-res" id="siretRes" aria-live="polite"></div>
+    </div>
+    <ul class="engage">
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><b>Date de montage ferme</b>, confirmée avant le chantier</span></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><b>Prix au m²</b>, affiché avant l'envoi</span></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><b>Voirie gérée</b> si l'échafaudage est sur le trottoir</span></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><b>Vos équipes restent sur leur métier</b> : on livre, on monte, on démonte</span></li>
+    </ul>
+  </div>
+  <div class="hz"></div>
+</section>
+
+<section class="sec" id="metiers">
+  <div class="wrap">
+    <div class="sec-head"><div class="eyebrow">Pré-rempli selon votre métier</div><h2>Moins de saisie, plus de chantier</h2><p>Votre métier est déduit de votre code NAF. Les équipements habituels sont cochés pour vous, il ne reste qu'à ajuster.</p></div>
+    <div class="mets" id="metOpts" role="group" aria-label="Votre métier"></div>
+  </div>
+</section>
+
+<section class="sec devis" id="devis" style="padding-top:56px">
+  <div class="wrap">
+    <div class="sec-head"><div class="eyebrow">Devis pro</div><h2>Nouveau chantier</h2><p>Prix au m² et total indicatif en direct. On vous confirme la date de montage.</p></div>
+    <div class="devis-grid">
+      <form class="wiz" id="f" novalidate>
+        <div class="wiz-body" id="formBody">
+
+          <div class="block">
+            <div class="recap-h"><b>Votre entreprise</b></div>
+            <div class="row">
+              <div class="field"><label class="f" for="company">Raison sociale *</label><input type="text" id="company" name="company" autocomplete="organization"></div>
+              <div class="field"><label class="f" for="siret">SIRET *</label><input type="text" id="siret" name="siret" inputmode="numeric"></div>
+            </div>
+            <div class="field"><label class="f" id="metLbl">Métier</label><div class="seg" id="metSeg" role="group" aria-labelledby="metLbl"></div></div>
+            <div class="row">
+              <div class="field"><label class="f" for="name">Votre nom *</label><input type="text" id="name" name="name" autocomplete="name"></div>
+              <div class="field"><label class="f" for="phone">Téléphone *</label><input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel"></div>
+            </div>
+            <div class="field"><label class="f" for="email">E-mail pour recevoir le devis *</label><input type="email" id="email" name="email" autocomplete="email"></div>
+          </div>
+
+          <div class="block">
+            <div class="recap-h"><b>Chantier</b></div>
+            <div class="field">
+              <label class="f" for="address">Adresse du chantier *</label>
+              <div class="ac-wrap"><input type="text" id="address" name="address" autocomplete="off" placeholder="Commencez à taper : 8 avenue de Paris…" role="combobox" aria-expanded="false" aria-controls="acList">
+                <ul class="ac" id="acList" role="listbox"></ul>
+              </div>
+            </div>
+            <div class="row">
+              <div class="field"><label class="f" for="length">Longueur totale à équiper (m) *</label><input type="number" id="length" min="1" max="500" step="0.5" inputmode="decimal" placeholder="ex. 28"><div class="hint">Toutes façades confondues.</div></div>
+              <div class="field"><label class="f" for="height" id="heightLbl">Hauteur de travail (m) *</label><input type="number" id="height" min="1" max="100" step="0.5" inputmode="decimal" placeholder="ex. 7"></div>
+            </div>
+            <div class="row">
+              <div class="field"><label class="f" for="faces">Nombre de façades</label><select id="faces"><option>1</option><option>2</option><option>3</option><option>4 (tour complet)</option></select></div>
+              <div class="field"><label class="f" for="service">Formule</label><select id="service"><option value="cle">Clé en main (livraison, montage, démontage)</option><option value="livraison">Location + livraison (vous montez)</option><option value="seule">Location seule (retrait au dépôt)</option></select></div>
+            </div>
+            <div class="row">
+              <div class="field"><label class="f" for="start">Montage souhaité le *</label><input type="date" id="start"><div class="hint" id="startHint"></div></div>
+              <div class="field"><label class="f" for="duration">Durée</label>
+                <select id="duration"><option value="4">Jusqu'à 1 mois</option><option value="6">5 à 6 semaines</option><option value="8">2 mois</option><option value="12">3 mois</option><option value="17">4 mois et plus</option></select>
+              </div>
+            </div>
+          </div>
+
+          <div class="block">
+            <div class="recap-h"><b>Équipements</b></div>
+            <div class="ck-grid" id="eqOpts"></div>
+            <label class="check voirie-ck" style="margin-top:14px"><input type="checkbox" id="voirie"> <span><b>Gérer l'autorisation de voirie pour moi</b> · l'échafaudage est posé sur le trottoir ou la voie publique</span></label>
+          </div>
+
+          <div class="block">
+            <div class="recap-h"><b>Sur place</b></div>
+            <div class="row">
+              <div class="field"><label class="f" for="siteContact">Contact sur le chantier</label><input type="text" id="siteContact" placeholder="Nom, fonction"></div>
+              <div class="field"><label class="f" for="sitePhone">Son téléphone</label><input type="tel" id="sitePhone" inputmode="tel"></div>
+            </div>
+            <div class="field"><label class="f" for="desc">Précisions <span style="font-weight:400;color:var(--muted)">(facultatif)</span></label><textarea id="desc" style="min-height:90px" placeholder="Accès, obstacles, contraintes horaires… Vous pourrez nous envoyer photos et plans en réponse à notre e-mail."></textarea></div>
+          </div>
+
+          <div class="recap-m" aria-hidden="true">
+            <div class="lv"><span>Surface</span><b class="y" id="mSurf">—</b></div>
+            <div class="lv"><span>Prix</span><b id="mPrice">—</b></div>
+            <div class="lv"><span>Total indicatif HT</span><b id="mBudget">—</b></div>
+          </div>
+
+          <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Ne pas remplir <input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+          <div class="field"><label class="check"><input type="checkbox" id="consent"> J'accepte d'être recontacté au sujet de cette demande. Ces données servent uniquement à établir le devis.</label></div>
+          <div class="err-msg" id="err"></div>
+          <button type="button" class="btn yel" id="send" style="width:100%">Envoyer la demande →</button>
+        </div>
+
+        <div class="wiz-body" id="doneBody" hidden>
+          <div class="done">
+            <div class="big"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></div>
+            <h3>Demande envoyée</h3>
+            <p class="lead" id="doneMsg">Merci ! Nous vous envoyons le devis et confirmons la date de montage rapidement.</p>
+            <div id="copyBox" style="display:none;text-align:left">
+              <p class="hint">Récapitulatif de votre demande :</p>
+              <pre class="copy" id="copyText"></pre>
+              <button type="button" class="btn ghost" id="copyBtn">Copier le récapitulatif</button>
+            </div>
+            <p style="margin-top:20px"><button type="button" class="btn ghost" id="again">Nouveau chantier</button></p>
+          </div>
+        </div>
+      </form>
+
+      <aside class="live" aria-live="polite">
+        <h4>Votre demande</h4>
+        <div class="lv"><span>Surface</span><b class="y" id="lSurf">—</b></div>
+        <div class="lv"><span>Prix au m²</span><b id="lPrice">—</b></div>
+        <div class="lv"><span>Montage</span><b id="lStart">—</b></div>
+        <div class="lv"><span>Durée</span><b id="lDur">—</b></div>
+        <div class="budget"><span>Total indicatif HT</span><b id="lBudget">—</b><span id="lNote">Renseignez longueur et hauteur</span></div>
+        <small>Estimation automatique à partir des fourchettes de prix du marché. Le devis précise le prix exact.</small>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head"><div class="eyebrow">Questions fréquentes</div><h2>Bon à savoir</h2></div>
+    <div class="faq">
+      <details><summary>Pourquoi mon SIRET ?</summary><p>Il nous permet de retrouver votre raison sociale et votre métier dans la base publique Sirene, pour pré-remplir le devis. Vous n'avez ni compte ni mot de passe à créer.</p></details>
+      <details><summary>Comment est calculé le prix ?</summary><p>Au m² d'échafaudage (longueur × hauteur + 1 m), selon la durée, la formule et la distance entre le dépôt et le chantier. Pour la formule clé en main, la durée minimale facturée est en général d'un mois.</p></details>
+      <details><summary>Qui demande l'autorisation de voirie ?</summary><p>Si vous cochez l'option, on monte le dossier pour vous. L'instruction en mairie prend en général 2 à 4 semaines : prévoyez-la dans votre planning.</p></details>
+      <details><summary>Qui monte l'échafaudage ?</summary><p>En formule clé en main, des monteurs formés livrent, montent et réceptionnent l'échafaudage avant que vos équipes l'utilisent, puis le démontent en fin de chantier.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="logo">Echafo Pro</span>
+    <span>Échafaudages pour les artisans du bâtiment · <a href="/" style="color:#cfd5e4">echafo.fr</a></span>
+    <span>© <span id="yr"></span> Echafo</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+$('#yr').textContent=new Date().getFullYear();
+
+/* ---------- Configuration ---------- */
+const CONFIG={
+  priceM2Month:[15,25],     // €/m²/mois HT, fourchette de marché clé en main (à valider)
+  minMonths:1,              // durée minimale facturée
+  endpoint:'https://formspree.io/f/mbgovaaw' // même formulaire Formspree que echafo.fr ; les demandes pro sont préfixées [PRO]
+};
+
+/* ---------- Métiers et équipements ---------- */
+const EQUIP=[
+  {id:'protection',t:'Protection couvreur (garde-corps de toit)'},
+  {id:'filets',t:'Filets'},
+  {id:'baches',t:'Bâches'},
+  {id:'treuil',t:'Treuil / monte-matériaux'},
+  {id:'escalier',t:'Tour d\'escalier'},
+  {id:'auvent',t:'Auvent piétons'},
+  {id:'deport',t:'Déport (ITE)'}
+];
+const METIERS=[
+  {id:'couvreur',t:'Couvreur',d:'Hauteur à l’égout, protection couvreur, filets.',eq:['protection','filets'],h:'Hauteur à l’égout (m) *'},
+  {id:'facadier',t:'Façadier',d:'Façade complète, bâches, auvent piétons.',eq:['baches','auvent']},
+  {id:'peintre',t:'Peintre',d:'Façade, bâches.',eq:['baches']},
+  {id:'ite',t:'ITE',d:'Déport pour l’isolant, filets.',eq:['deport','filets']},
+  {id:'macon',t:'Maçon',d:'Treuil, escalier d’accès.',eq:['treuil','escalier']},
+  {id:'autre',t:'Autre métier',d:'On ajuste avec vous.',eq:[]}
+];
+/* Code NAF (activité principale) -> métier. Ordres de grandeur, à affiner. */
+function metierFromNaf(naf){
+  const n=(naf||'').toUpperCase();
+  if(/^43\.91/.test(n)||n==='43.99A')return 'couvreur';   // couverture, charpente, étanchéité
+  if(/^43\.34/.test(n))return 'peintre';                    // peinture et vitrerie
+  if(/^43\.29/.test(n))return 'ite';                        // travaux d'isolation
+  if(n==='43.99C'||/^41\.20/.test(n))return 'macon';        // maçonnerie générale, construction
+  if(/^43\.31/.test(n)||/^43\.39/.test(n)||n==='43.99D'||n==='43.99B')return 'facadier'; // enduits, finition, autres travaux spécialisés
+  return '';
+}
+const state={metier:'',eq:new Set(),lat:null,lon:null,naf:''};
+
+function optBtn(label,{sub,pressed}={}){
+  const b=document.createElement('button');b.type='button';b.className='opt';b.setAttribute('aria-pressed',pressed?'true':'false');
+  const t=document.createElement('b');t.textContent=label;b.append(t);
+  if(sub){const s=document.createElement('small');s.textContent=sub;b.append(s)}
+  return b;
+}
+function setMetier(id){
+  state.metier=id;const m=METIERS.find(x=>x.id===id);
+  state.eq=new Set(m?m.eq:[]);
+  $('#heightLbl').textContent=(m&&m.h)||'Hauteur de travail (m) *';
+  renderMetiers();renderEquip();update();
+}
+function renderMetiers(){
+  const big=$('#metOpts');big.innerHTML='';const seg=$('#metSeg');seg.innerHTML='';
+  METIERS.forEach(m=>{
+    const b=optBtn(m.t,{sub:m.d,pressed:state.metier===m.id});b.onclick=()=>{setMetier(m.id);$('#devis').scrollIntoView({behavior:'smooth'})};big.append(b);
+    const s=optBtn(m.t,{pressed:state.metier===m.id});s.onclick=()=>setMetier(m.id);seg.append(s);
+  });
+}
+function renderEquip(){
+  const box=$('#eqOpts');box.innerHTML='';
+  EQUIP.forEach(e=>{const l=document.createElement('label');l.className='check';
+    const i=document.createElement('input');i.type='checkbox';i.checked=state.eq.has(e.id);i.onchange=()=>{i.checked?state.eq.add(e.id):state.eq.delete(e.id)};
+    l.append(i,document.createTextNode(' '+e.t));box.append(l)});
+}
+
+/* ---------- SIRET : recherche dans la base publique Sirene ---------- */
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('#siretForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const digits=$('#siretInput').value.replace(/\D/g,'');const msg=$('#siretMsg'),res=$('#siretRes');
+  res.classList.remove('show');
+  if(digits.length!==14&&digits.length!==9){msg.textContent='Saisissez un SIRET (14 chiffres) ou un SIREN (9 chiffres).';return}
+  $('#siret').value=digits;
+  msg.textContent='Recherche de votre entreprise…';
+  let found=null;
+  try{
+    const r=await fetch('https://recherche-entreprises.api.gouv.fr/search?q='+digits+'&per_page=1');
+    if(r.ok){const j=await r.json();found=j.results&&j.results[0]}
+  }catch(err){}
+  if(!found){
+    msg.textContent='Entreprise non trouvée automatiquement : complétez simplement le formulaire.';
+    goDevis();return;
+  }
+  const et=(found.matching_etablissements||[]).find(x=>x.siret===digits)||found.siege||{};
+  state.naf=et.activite_principale||found.activite_principale||'';
+  const name=found.nom_raison_sociale||found.nom_complet||'';
+  $('#company').value=name;
+  if(digits.length===9&&et.siret)$('#siret').value=et.siret;
+  const city=[et.code_postal,et.libelle_commune].filter(Boolean).join(' ');
+  const met=metierFromNaf(state.naf);if(met)setMetier(met);
+  msg.textContent='';
+  res.innerHTML='<div class="ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Trouvé dans la base Sirene</div>'+
+    '<b>'+esc(name)+'</b><div>'+esc([state.naf?'NAF '+state.naf:'',city].filter(Boolean).join(' · '))+'</div>'+
+    (met?'<div style="margin-top:4px">Métier pré-rempli : <b style="font-size:15px">'+esc(METIERS.find(m=>m.id===met).t)+'</b></div>':'')+
+    '<button type="button" class="btn yel" id="goDevis">Décrire le chantier →</button>';
+  res.classList.add('show');
+  $('#goDevis').onclick=goDevis;
+});
+function goDevis(){$('#devis').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#name').focus({preventScroll:true}),600)}
+
+/* ---------- Calcul ---------- */
+const fmtEur=n=>n.toLocaleString('fr-FR')+' €';
+const durTxt=()=>{const d=$('#duration');return d.options[d.selectedIndex].text};
+function compute(){
+  const L=parseFloat($('#length').value),h=parseFloat($('#height').value);
+  const surf=(L>0&&h>0)?Math.ceil(L*(h+1)):null;
+  const weeks=parseFloat($('#duration').value)||4;
+  const months=Math.max(CONFIG.minMonths,weeks/4.33);
+  const cle=$('#service').value==='cle';
+  const r=v=>Math.round(v/50)*50;
+  const budget=(surf&&cle)?[r(surf*CONFIG.priceM2Month[0]*months),r(surf*CONFIG.priceM2Month[1]*months)]:null;
+  return {L,h,surf,months,cle,budget};
+}
+function update(){
+  const c=compute();
+  const price=c.cle?CONFIG.priceM2Month[0]+'–'+CONFIG.priceM2Month[1]+' €/m²/mois':'Sur devis';
+  $('#lSurf').textContent=$('#mSurf').textContent=c.surf?c.surf+' m²':'—';
+  $('#lPrice').textContent=$('#mPrice').textContent=price;
+  $('#lStart').textContent=$('#start').value?new Date($('#start').value+'T12:00').toLocaleDateString('fr-FR'):'—';
+  $('#lDur').textContent=durTxt();
+  $('#lBudget').textContent=$('#mBudget').textContent=c.budget?fmtEur(c.budget[0])+' – '+fmtEur(c.budget[1]):(c.surf&&!c.cle?'Sur devis':'—');
+  $('#lNote').textContent=c.budget?'Clé en main, '+durTxt().toLowerCase():c.surf?'Le total en ligne est calculé pour la formule clé en main.':'Renseignez longueur et hauteur';
+}
+$('#f').addEventListener('input',e=>{if(e.target.classList)e.target.classList.remove('invalid');$('#err').textContent='';update()});
+$('#f').addEventListener('change',update);
+$('#f').addEventListener('submit',e=>e.preventDefault());
+$('#start').addEventListener('change',()=>{
+  const days=(new Date($('#start').value+'T12:00')-new Date())/864e5;
+  $('#startHint').textContent=days<21&&$('#voirie').checked?'Délai court si une autorisation de voirie est nécessaire (2 à 4 semaines).':days<7?'Délai court : nous vous confirmons la disponibilité rapidement.':'';
+});
+
+/* ---------- Validation et envoi ---------- */
+function validate(){
+  let ok=true;const req={'#company':v=>v.length>1,'#siret':v=>v.replace(/\D/g,'').length===14,'#name':v=>v.length>1,'#phone':v=>v.replace(/\D/g,'').length>=9,
+    '#email':v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),'#address':v=>v.length>=6,'#length':v=>parseFloat(v)>0,'#height':v=>parseFloat(v)>0,'#start':v=>!!v};
+  let first=null;
+  Object.entries(req).forEach(([s,fn])=>{const el=$(s);const v=fn(el.value.trim());el.classList.toggle('invalid',!v);if(!v){ok=false;first=first||el}});
+  if(!ok){$('#err').textContent='Merci de compléter les champs marqués d\'une astérisque (SIRET à 14 chiffres).';first.focus();return false}
+  if(!$('#consent').checked){$('#err').textContent='Merci de cocher la case d\'accord.';return false}
+  $('#err').textContent='';return true;
+}
+function summaryRows(){
+  const c=compute();
+  return [
+    ['Entreprise',$('#company').value.trim()+' · SIRET '+$('#siret').value.trim()],
+    ['Métier',(METIERS.find(m=>m.id===state.metier)||{}).t||''],['Code NAF',state.naf],
+    ['Contact',[$('#name').value.trim(),$('#phone').value.trim(),$('#email').value.trim()].join(' · ')],
+    ['Adresse',$('#address').value.trim()],['Position GPS',state.lat?state.lat+', '+state.lon:''],
+    ['Dimensions',$('#length').value+' m × '+$('#height').value+' m · '+$('#faces').value+' façade(s)'],
+    ['Formule',$('#service').options[$('#service').selectedIndex].text],
+    ['Montage',$('#start').value?new Date($('#start').value+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):''],
+    ['Durée',durTxt()],
+    ['Équipements',EQUIP.filter(e=>state.eq.has(e.id)).map(e=>e.t).join(', ')],
+    ['Voirie',$('#voirie').checked?'À gérer par Echafo':''],
+    ['Sur place',[$('#siteContact').value.trim(),$('#sitePhone').value.trim()].filter(Boolean).join(' · ')],
+    ['Précisions',$('#desc').value.trim()],
+    ['Estimation',(c.surf?c.surf+' m²':'')+(c.budget?' · '+fmtEur(c.budget[0])+' – '+fmtEur(c.budget[1])+' HT':'')]
+  ].filter(r=>r[1]);
+}
+$('#send').onclick=async()=>{
+  if(!validate())return;
+  const btn=$('#send');btn.disabled=true;btn.textContent='Envoi…';
+  const txt=['DEMANDE PRO — ÉCHAFAUDAGE','',...summaryRows().map(([k,v])=>k+' : '+v)].join('\n');
+  let saved=false;
+  try{
+    if(CONFIG.endpoint){
+      const mail={
+        _subject:'[PRO] Devis échafaudage : '+$('#company').value.trim()+' – '+$('#address').value.trim().slice(0,60),
+        _gotcha:$('#website').value,_replyto:$('#email').value.trim(),parcours:'echafo.fr/pro',
+        entreprise:$('#company').value.trim(),siret:$('#siret').value.trim(),metier:state.metier,naf:state.naf,
+        nom:$('#name').value.trim(),telephone:$('#phone').value.trim(),email:$('#email').value.trim(),
+        adresse:$('#address').value.trim(),carte:state.lat?'https://www.google.com/maps?q='+state.lat+','+state.lon:'',
+        date_montage:$('#start').value,recapitulatif:txt
+      };
+      const r=await fetch(CONFIG.endpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(mail)});
+      saved=r.ok;
+    }
+  }catch(e){saved=false}
+  btn.disabled=false;btn.textContent='Envoyer la demande →';
+  $('#copyText').textContent=txt;$('#copyBox').style.display=saved?'none':'block';
+  $('#doneMsg').textContent=saved?'Merci ! Nous vous envoyons le devis par e-mail et confirmons la date de montage rapidement. Répondez à cet e-mail pour nous transmettre photos et plans.':'La demande n\'a pas pu être envoyée. Copiez le récapitulatif ci-dessous et envoyez-le-nous par e-mail, ou réessayez dans un instant.';
+  $('#formBody').hidden=true;$('#doneBody').hidden=false;$('#devis').scrollIntoView({behavior:'smooth'});
+};
+$('#copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText($('#copyText').textContent);$('#copyBtn').textContent='Copié ✓'}catch(e){$('#copyBtn').textContent='Sélectionnez le texte pour le copier'}};
+/* Nouveau chantier : on garde l'entreprise et le contact, on vide le chantier */
+$('#again').onclick=()=>{['#address','#length','#height','#start','#siteContact','#sitePhone','#desc'].forEach(s=>$(s).value='');$('#voirie').checked=false;$('#consent').checked=false;state.lat=state.lon=null;setMetier(state.metier);$('#doneBody').hidden=true;$('#formBody').hidden=false;$('#address').focus()};
+
+/* ---------- Adresse : autocomplétion ---------- */
+const GEO=['https://data.geopf.fr/geocodage','https://api-adresse.data.gouv.fr'];
+async function geoFetch(path){for(const base of GEO){try{const r=await fetch(base+path);if(r.ok)return await r.json()}catch(e){}}throw new Error('geocodage indisponible')}
+(function attachAc(input,list){
+  let timer=null,items=[],idx=-1,seq=0;
+  const close=()=>{list.classList.remove('show');input.setAttribute('aria-expanded','false');idx=-1};
+  const pick=i=>{const f=items[i];if(!f)return;input.value=f.properties.label;input.classList.remove('invalid');const [lon,lat]=f.geometry.coordinates;state.lat=+lat.toFixed(6);state.lon=+lon.toFixed(6);close()};
+  const render=()=>{list.innerHTML='';items.forEach((f,i)=>{const li=document.createElement('li');li.setAttribute('role','option');li.setAttribute('aria-selected',i===idx);li.textContent=f.properties.name;const s=document.createElement('small');s.textContent=[f.properties.postcode,f.properties.city].filter(Boolean).join(' ');li.append(s);li.onmousedown=e=>{e.preventDefault();pick(i)};list.append(li)});list.classList.toggle('show',items.length>0);input.setAttribute('aria-expanded',items.length>0)};
+  input.addEventListener('input',()=>{clearTimeout(timer);const q=input.value.trim();if(q.length<4){close();return}timer=setTimeout(async()=>{const s=++seq;try{const j=await geoFetch(`/search?q=${encodeURIComponent(q)}&limit=5&autocomplete=1`);if(s!==seq)return;items=j.features||[];idx=-1;if(document.activeElement===input)render()}catch(e){items=[];close()}},250)});
+  input.addEventListener('keydown',e=>{if(!list.classList.contains('show'))return;
+    if(e.key==='ArrowDown'){idx=Math.min(idx+1,items.length-1);render();e.preventDefault()}
+    else if(e.key==='ArrowUp'){idx=Math.max(idx-1,0);render();e.preventDefault()}
+    else if(e.key==='Enter'){e.preventDefault();pick(idx<0?0:idx)}else if(e.key==='Escape')close()});
+  input.addEventListener('blur',()=>setTimeout(close,120));
+})($('#address'),$('#acList'));
+
+renderMetiers();renderEquip();update();
+})();
+</script>
+</body>
+</html>
