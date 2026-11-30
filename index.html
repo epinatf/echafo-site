@@ -853,6 +853,17 @@ pre.copy{white-space:pre-wrap;background:#faf9f6;border:1px solid var(--line);bo
 .final h2{font-size:clamp(34px,5vw,52px);text-transform:uppercase}
 .final p{margin:6px 0 0;font-size:17px}
 .final .btn.navy{padding:16px 26px;font-size:17px}
+/* Photos */
+.ph-drop{display:flex;align-items:center;gap:14px;border:2px dashed #cfcabd;border-radius:14px;padding:16px;cursor:pointer;background:#faf9f6;transition:border-color .15s,background .15s}
+.ph-drop:hover,.ph-drop.over{border-color:var(--navy);background:var(--yel-soft)}
+.ph-drop b{display:block;font-size:15px}
+.ph-drop small{color:var(--muted);font-size:13px}
+.ph-drop .ic-box{flex:none}
+.ph-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:12px}
+.ph{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#eee;border:1px solid var(--line)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph button{position:absolute;top:5px;right:5px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(14,26,48,.85);color:#fff;font-size:15px;line-height:1;cursor:pointer}
+.ph-msg{font-size:13px;color:var(--muted);margin-top:8px;min-height:18px}
 footer{background:var(--navy);color:#aeb6ca;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:28px;padding-bottom:28px}
 footer .logo{color:#fff;font-size:22px}
@@ -1108,7 +1119,16 @@ footer .logo{color:#fff;font-size:22px}
             <div class="field">
               <label class="f" for="desc">Description</label>
               <textarea id="desc" name="desc" placeholder="Ex. Ravalement de la façade côté rue, accès par le trottoir, balcon au 1er étage…"></textarea>
-              <div class="hint">Vous pourrez nous envoyer des photos en réponse au devis.</div>
+            </div>
+            <div class="field">
+              <label class="f" for="photoInput">Photos du chantier <span style="font-weight:400;color:var(--muted)">(facultatif, jusqu'à 6)</span></label>
+              <label class="ph-drop" id="phDrop">
+                <div class="ic-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
+                <div><b>Prendre ou ajouter des photos</b><small>Façade entière, accès au chantier, obstacles (balcon, véranda, câbles…)</small></div>
+                <input type="file" id="photoInput" accept="image/*" multiple hidden>
+              </label>
+              <div class="ph-grid" id="phGrid"></div>
+              <div class="ph-msg" id="phMsg"></div>
             </div>
           </section>
 
@@ -1249,8 +1269,9 @@ $('#yr').textContent=new Date().getFullYear();
 const CONFIG={
   priceCleEnMain:[15,25],   // €/m²/mois HT, fourchette de marché pour la formule clé en main (à valider)
   minMonths:1,              // durée minimale facturée pour un échafaudage de façade monté
-  showBudget:true,          // afficher le budget indicatif
-  endpoint:'https://formspree.io/f/mbgovaaw' // Formspree « Echafo – Devis » → epinat+echafo.fr@gmail.com. Vide = récapitulatif à copier
+  showBudget:true,
+  uploads:false,            // true quand le service de formulaire accepte les fichiers (Formspree : offre payante « Personal » ou plus)          // afficher le budget indicatif
+  endpoint:'https://formspree.io/f/mbgovaaw' // Formspree « Echafo – Devis ». Vide = récapitulatif à copier
 };
 
 /* ---------- Icônes ---------- */
@@ -1481,7 +1502,8 @@ function summaryRows(){
     ['Début',$('#start').value?new Date($('#start').value+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):''],
     ['Durée',durLabel()],
     ['Formule',svcLabel(state.service)],
-    ['Description',$('#desc').value.trim()]
+    ['Description',$('#desc').value.trim()],
+    ['Photos',photos.length?photos.length+' photo'+(photos.length>1?'s':''):'']
   ].filter(r=>r[1]);
 }
 function buildSummary(){
@@ -1527,19 +1549,56 @@ async function submit(){
         carte:payload.gps?'https://www.google.com/maps?q='+payload.gps.lat+','+payload.gps.lon:'',
         recapitulatif:txt
       };
-      const r=await fetch(CONFIG.endpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(mail)});
+      if(photos.length&&!CONFIG.uploads)mail.photos=photos.length+' photo(s) prête(s) chez le client : à lui demander par e-mail';
+      let r;
+      if(photos.length&&CONFIG.uploads){
+        const fd=new FormData();Object.entries(mail).forEach(([k,v])=>fd.append(k,v));
+        photos.forEach((p,i)=>fd.append('photos',p.blob,'photo-'+(i+1)+'.jpg'));
+        r=await fetch(CONFIG.endpoint,{method:'POST',headers:{'Accept':'application/json'},body:fd});
+      }else{
+        r=await fetch(CONFIG.endpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(mail)});
+      }
       saved=r.ok;
     }
   }catch(e){saved=false}
   btn.disabled=false;
   $('#copyText').textContent=txt;
   $('#copyBox').style.display=saved?'none':'block';
-  $('#doneMsg').textContent=saved?'Merci ! Votre demande est bien enregistrée. Nous revenons vers vous rapidement avec votre devis.':'La demande n\'a pas pu être envoyée. Copiez le récapitulatif ci-dessous et envoyez-le-nous par e-mail, ou réessayez dans un instant.';
+  $('#doneMsg').textContent=saved?('Merci ! Votre demande est bien enregistrée. Nous revenons vers vous rapidement avec votre devis.'+(photos.length&&!CONFIG.uploads?' Nous vous demanderons vos photos par e-mail.':'')):'La demande n\'a pas pu être envoyée. Copiez le récapitulatif ci-dessous et envoyez-le-nous par e-mail, ou réessayez dans un instant.';
   show(N);
 }
 $('#copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText($('#copyText').textContent);$('#copyBtn').textContent='Copié ✓'}catch(e){$('#copyBtn').textContent='Sélectionnez le texte pour le copier'}};
-$('#restart').onclick=()=>{$('#f').reset();state.projects.clear();state.constraints.clear();state.building='';state.grounds=[''];state.service='cle';state.loc='ext';state.lat=state.lon=null;
+$('#restart').onclick=()=>{$('#f').reset();photos.forEach(p=>URL.revokeObjectURL(p.url));photos.length=0;renderPhotos();state.projects.clear();state.constraints.clear();state.building='';state.grounds=[''];state.service='cle';state.loc='ext';state.lat=state.lon=null;
   if(marker&&map){map.removeLayer(marker);marker=null;map.setView([46.6,2.4],5)}renderAll();update();show(0)};
+
+/* ---------- Photos ---------- */
+const photos=[];const MAXP=6;
+function compress(file){return new Promise((res,rej)=>{
+  const url=URL.createObjectURL(file);const img=new Image();
+  img.onload=()=>{const max=1600;let w=img.naturalWidth,h=img.naturalHeight;const k=Math.min(1,max/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);
+    const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(img,0,0,w,h);URL.revokeObjectURL(url);
+    cv.toBlob(b=>b?res(b):rej(new Error('conversion')),'image/jpeg',0.8)};
+  img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('format'))};img.src=url;})}
+function renderPhotos(){
+  const g=$('#phGrid');g.innerHTML='';
+  photos.forEach((p,i)=>{const d=document.createElement('div');d.className='ph';const im=document.createElement('img');im.src=p.url;im.alt='Photo '+(i+1);
+    const x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label','Retirer la photo '+(i+1));
+    x.onclick=()=>{URL.revokeObjectURL(p.url);photos.splice(i,1);renderPhotos()};d.append(im,x);g.append(d)});
+  $('#phMsg').textContent=photos.length?photos.length+' / '+MAXP+' photo'+(photos.length>1?'s':''):'';
+}
+async function addFiles(files){
+  const list=[...files].filter(f=>f.type.startsWith('image/'));let skipped=0,failed=0;
+  for(const f of list){if(photos.length>=MAXP){skipped++;continue}
+    try{const blob=await compress(f);photos.push({blob,url:URL.createObjectURL(blob)})}catch(e){failed++}}
+  renderPhotos();
+  if(skipped)$('#phMsg').textContent+=' · '+skipped+' non ajoutée'+(skipped>1?'s':'')+' (maximum '+MAXP+')';
+  if(failed)$('#phMsg').textContent+=' · '+failed+' format non reconnu';
+}
+$('#photoInput').addEventListener('change',e=>{addFiles(e.target.files);e.target.value=''});
+const drop=$('#phDrop');
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
 
 /* ---------- Carte & localisation ---------- */
 const GEO=['https://data.geopf.fr/geocodage','https://api-adresse.data.gouv.fr'];
