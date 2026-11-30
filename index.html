@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Echafo — Votre échafaudage chiffré en 3 minutes</title>
+<meta name="description" content="Location d'échafaudage de façade, toiture et intérieur. Location seule ou clé en main avec pose et dépose. Devis gratuit en ligne en 3 minutes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+.leaflet-pane,
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-tile-container,
+.leaflet-pane > svg,
+.leaflet-pane > canvas,
+.leaflet-zoom-box,
+.leaflet-image-layer,
+.leaflet-layer {
+	position: absolute;
+	left: 0;
+	top: 0;
+	}
+.leaflet-container {
+	overflow: hidden;
+	}
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	-webkit-user-select: none;
+	   -moz-user-select: none;
+	        user-select: none;
+	  -webkit-user-drag: none;
+	}
+.leaflet-tile::selection {
+	background: transparent;
+}
+.leaflet-safari .leaflet-tile {
+	image-rendering: -webkit-optimize-contrast;
+	}
+.leaflet-safari .leaflet-tile-container {
+	width: 1600px;
+	height: 1600px;
+	-webkit-transform-origin: 0 0;
+	}
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	display: block;
+	}
+.leaflet-container .leaflet-overlay-pane svg {
+	max-width: none !important;
+	max-height: none !important;
+	}
+.leaflet-container .leaflet-marker-pane img,
+.leaflet-container .leaflet-shadow-pane img,
+.leaflet-container .leaflet-tile-pane img,
+.leaflet-container img.leaflet-image-layer,
+.leaflet-container .leaflet-tile {
+	max-width: none !important;
+	max-height: none !important;
+	width: auto;
+	padding: 0;
+	}
+.leaflet-container img.leaflet-tile {
+	mix-blend-mode: plus-lighter;
+}
+.leaflet-container.leaflet-touch-zoom {
+	-ms-touch-action: pan-x pan-y;
+	touch-action: pan-x pan-y;
+	}
+.leaflet-container.leaflet-touch-drag {
+	-ms-touch-action: pinch-zoom;
+	touch-action: none;
+	touch-action: pinch-zoom;
+}
+.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom {
+	-ms-touch-action: none;
+	touch-action: none;
+}
+.leaflet-container {
+	-webkit-tap-highlight-color: transparent;
+}
+.leaflet-container a {
+	-webkit-tap-highlight-color: rgba(51, 181, 229, 0.4);
+}
+.leaflet-tile {
+	filter: inherit;
+	visibility: hidden;
+	}
+.leaflet-tile-loaded {
+	visibility: inherit;
+	}
+.leaflet-zoom-box {
+	width: 0;
+	height: 0;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	z-index: 800;
+	}
+.leaflet-overlay-pane svg {
+	-moz-user-select: none;
+	}
+.leaflet-pane         { z-index: 400; }
+.leaflet-tile-pane    { z-index: 200; }
+.leaflet-overlay-pane { z-index: 400; }
+.leaflet-shadow-pane  { z-index: 500; }
+.leaflet-marker-pane  { z-index: 600; }
+.leaflet-tooltip-pane   { z-index: 650; }
+.leaflet-popup-pane   { z-index: 700; }
+.leaflet-map-pane canvas { z-index: 100; }
+.leaflet-map-pane svg    { z-index: 200; }
+.leaflet-vml-shape {
+	width: 1px;
+	height: 1px;
+	}
+.lvml {
+	behavior: url(#default#VML);
+	display: inline-block;
+	position: absolute;
+	}
+.leaflet-control {
+	position: relative;
+	z-index: 800;
+	pointer-events: visiblePainted; 
+	pointer-events: auto;
+	}
+.leaflet-top,
+.leaflet-bottom {
+	position: absolute;
+	z-index: 1000;
+	pointer-events: none;
+	}
+.leaflet-top {
+	top: 0;
+	}
+.leaflet-right {
+	right: 0;
+	}
+.leaflet-bottom {
+	bottom: 0;
+	}
+.leaflet-left {
+	left: 0;
+	}
+.leaflet-control {
+	float: left;
+	clear: both;
+	}
+.leaflet-right .leaflet-control {
+	float: right;
+	}
+.leaflet-top .leaflet-control {
+	margin-top: 10px;
+	}
+.leaflet-bottom .leaflet-control {
+	margin-bottom: 10px;
+	}
+.leaflet-left .leaflet-control {
+	margin-left: 10px;
+	}
+.leaflet-right .leaflet-control {
+	margin-right: 10px;
+	}
+.leaflet-fade-anim .leaflet-popup {
+	opacity: 0;
+	-webkit-transition: opacity 0.2s linear;
+	   -moz-transition: opacity 0.2s linear;
+	        transition: opacity 0.2s linear;
+	}
+.leaflet-fade-anim .leaflet-map-pane .leaflet-popup {
+	opacity: 1;
+	}
+.leaflet-zoom-animated {
+	-webkit-transform-origin: 0 0;
+	    -ms-transform-origin: 0 0;
+	        transform-origin: 0 0;
+	}
+svg.leaflet-zoom-animated {
+	will-change: transform;
+}
+.leaflet-zoom-anim .leaflet-zoom-animated {
+	-webkit-transition: -webkit-transform 0.25s cubic-bezier(0,0,0.25,1);
+	   -moz-transition:    -moz-transform 0.25s cubic-bezier(0,0,0.25,1);
+	        transition:         transform 0.25s cubic-bezier(0,0,0.25,1);
+	}
+.leaflet-zoom-anim .leaflet-tile,
+.leaflet-pan-anim .leaflet-tile {
+	-webkit-transition: none;
+	   -moz-transition: none;
+	        transition: none;
+	}
+.leaflet-zoom-anim .leaflet-zoom-hide {
+	visibility: hidden;
+	}
+.leaflet-interactive {
+	cursor: pointer;
+	}
+.leaflet-grab {
+	cursor: -webkit-grab;
+	cursor:    -moz-grab;
+	cursor:         grab;
+	}
+.leaflet-crosshair,
+.leaflet-crosshair .leaflet-interactive {
+	cursor: crosshair;
+	}
+.leaflet-popup-pane,
+.leaflet-control {
+	cursor: auto;
+	}
+.leaflet-dragging .leaflet-grab,
+.leaflet-dragging .leaflet-grab .leaflet-interactive,
+.leaflet-dragging .leaflet-marker-draggable {
+	cursor: move;
+	cursor: -webkit-grabbing;
+	cursor:    -moz-grabbing;
+	cursor:         grabbing;
+	}
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-image-layer,
+.leaflet-pane > svg path,
+.leaflet-tile-container {
+	pointer-events: none;
+	}
+.leaflet-marker-icon.leaflet-interactive,
+.leaflet-image-layer.leaflet-interactive,
+.leaflet-pane > svg path.leaflet-interactive,
+svg.leaflet-image-layer.leaflet-interactive path {
+	pointer-events: visiblePainted; 
+	pointer-events: auto;
+	}
+.leaflet-container {
+	background: #ddd;
+	outline-offset: 1px;
+	}
+.leaflet-container a {
+	color: #0078A8;
+	}
+.leaflet-zoom-box {
+	border: 2px dotted #38f;
+	background: rgba(255,255,255,0.5);
+	}
+.leaflet-container {
+	font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-size: 0.75rem;
+	line-height: 1.5;
+	}
+.leaflet-bar {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.65);
+	border-radius: 4px;
+	}
+.leaflet-bar a {
+	background-color: #fff;
+	border-bottom: 1px solid #ccc;
+	width: 26px;
+	height: 26px;
+	line-height: 26px;
+	display: block;
+	text-align: center;
+	text-decoration: none;
+	color: black;
+	}
+.leaflet-bar a,
+.leaflet-control-layers-toggle {
+	background-position: 50% 50%;
+	background-repeat: no-repeat;
+	display: block;
+	}
+.leaflet-bar a:hover,
+.leaflet-bar a:focus {
+	background-color: #f4f4f4;
+	}
+.leaflet-bar a:first-child {
+	border-top-left-radius: 4px;
+	border-top-right-radius: 4px;
+	}
+.leaflet-bar a:last-child {
+	border-bottom-left-radius: 4px;
+	border-bottom-right-radius: 4px;
+	border-bottom: none;
+	}
+.leaflet-bar a.leaflet-disabled {
+	cursor: default;
+	background-color: #f4f4f4;
+	color: #bbb;
+	}
+.leaflet-touch .leaflet-bar a {
+	width: 30px;
+	height: 30px;
+	line-height: 30px;
+	}
+.leaflet-touch .leaflet-bar a:first-child {
+	border-top-left-radius: 2px;
+	border-top-right-radius: 2px;
+	}
+.leaflet-touch .leaflet-bar a:last-child {
+	border-bottom-left-radius: 2px;
+	border-bottom-right-radius: 2px;
+	}
+.leaflet-control-zoom-in,
+.leaflet-control-zoom-out {
+	font: bold 18px 'Lucida Console', Monaco, monospace;
+	text-indent: 1px;
+	}
+.leaflet-touch .leaflet-control-zoom-in, .leaflet-touch .leaflet-control-zoom-out  {
+	font-size: 22px;
+	}
+.leaflet-control-layers {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+	background: #fff;
+	border-radius: 5px;
+	}
+.leaflet-control-layers-toggle {
+	background-image: url(images/layers.png);
+	width: 36px;
+	height: 36px;
+	}
+.leaflet-retina .leaflet-control-layers-toggle {
+	background-image: url(images/layers-2x.png);
+	background-size: 26px 26px;
+	}
+.leaflet-touch .leaflet-control-layers-toggle {
+	width: 44px;
+	height: 44px;
+	}
+.leaflet-control-layers .leaflet-control-layers-list,
+.leaflet-control-layers-expanded .leaflet-control-layers-toggle {
+	display: none;
+	}
+.leaflet-control-layers-expanded .leaflet-control-layers-list {
+	display: block;
+	position: relative;
+	}
+.leaflet-control-layers-expanded {
+	padding: 6px 10px 6px 6px;
+	color: #333;
+	background: #fff;
+	}
+.leaflet-control-layers-scrollbar {
+	overflow-y: scroll;
+	overflow-x: hidden;
+	padding-right: 5px;
+	}
+.leaflet-control-layers-selector {
+	margin-top: 2px;
+	position: relative;
+	top: 1px;
+	}
+.leaflet-control-layers label {
+	display: block;
+	font-size: 13px;
+	font-size: 1.08333em;
+	}
+.leaflet-control-layers-separator {
+	height: 0;
+	border-top: 1px solid #ddd;
+	margin: 5px -10px 5px -6px;
+	}
+.leaflet-default-icon-path { 
+	background-image: url(images/marker-icon.png);
+	}
+.leaflet-container .leaflet-control-attribution {
+	background: #fff;
+	background: rgba(255, 255, 255, 0.8);
+	margin: 0;
+	}
+.leaflet-control-attribution,
+.leaflet-control-scale-line {
+	padding: 0 5px;
+	color: #333;
+	line-height: 1.4;
+	}
+.leaflet-control-attribution a {
+	text-decoration: none;
+	}
+.leaflet-control-attribution a:hover,
+.leaflet-control-attribution a:focus {
+	text-decoration: underline;
+	}
+.leaflet-attribution-flag {
+	display: inline !important;
+	vertical-align: baseline !important;
+	width: 1em;
+	height: 0.6669em;
+	}
+.leaflet-left .leaflet-control-scale {
+	margin-left: 5px;
+	}
+.leaflet-bottom .leaflet-control-scale {
+	margin-bottom: 5px;
+	}
+.leaflet-control-scale-line {
+	border: 2px solid #777;
+	border-top: none;
+	line-height: 1.1;
+	padding: 2px 5px 1px;
+	white-space: nowrap;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	background: rgba(255, 255, 255, 0.8);
+	text-shadow: 1px 1px #fff;
+	}
+.leaflet-control-scale-line:not(:first-child) {
+	border-top: 2px solid #777;
+	border-bottom: none;
+	margin-top: -2px;
+	}
+.leaflet-control-scale-line:not(:first-child):not(:last-child) {
+	border-bottom: 2px solid #777;
+	}
+.leaflet-touch .leaflet-control-attribution,
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	box-shadow: none;
+	}
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	border: 2px solid rgba(0,0,0,0.2);
+	background-clip: padding-box;
+	}
+.leaflet-popup {
+	position: absolute;
+	text-align: center;
+	margin-bottom: 20px;
+	}
+.leaflet-popup-content-wrapper {
+	padding: 1px;
+	text-align: left;
+	border-radius: 12px;
+	}
+.leaflet-popup-content {
+	margin: 13px 24px 13px 20px;
+	line-height: 1.3;
+	font-size: 13px;
+	font-size: 1.08333em;
+	min-height: 1px;
+	}
+.leaflet-popup-content p {
+	margin: 17px 0;
+	margin: 1.3em 0;
+	}
+.leaflet-popup-tip-container {
+	width: 40px;
+	height: 20px;
+	position: absolute;
+	left: 50%;
+	margin-top: -1px;
+	margin-left: -20px;
+	overflow: hidden;
+	pointer-events: none;
+	}
+.leaflet-popup-tip {
+	width: 17px;
+	height: 17px;
+	padding: 1px;
+	margin: -10px auto 0;
+	pointer-events: auto;
+	-webkit-transform: rotate(45deg);
+	   -moz-transform: rotate(45deg);
+	    -ms-transform: rotate(45deg);
+	        transform: rotate(45deg);
+	}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+	background: white;
+	color: #333;
+	box-shadow: 0 3px 14px rgba(0,0,0,0.4);
+	}
+.leaflet-container a.leaflet-popup-close-button {
+	position: absolute;
+	top: 0;
+	right: 0;
+	border: none;
+	text-align: center;
+	width: 24px;
+	height: 24px;
+	font: 16px/24px Tahoma, Verdana, sans-serif;
+	color: #757575;
+	text-decoration: none;
+	background: transparent;
+	}
+.leaflet-container a.leaflet-popup-close-button:hover,
+.leaflet-container a.leaflet-popup-close-button:focus {
+	color: #585858;
+	}
+.leaflet-popup-scrolled {
+	overflow: auto;
+	}
+.leaflet-oldie .leaflet-popup-content-wrapper {
+	-ms-zoom: 1;
+	}
+.leaflet-oldie .leaflet-popup-tip {
+	width: 24px;
+	margin: 0 auto;
+	-ms-filter: "progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678)";
+	filter: progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678);
+	}
+.leaflet-oldie .leaflet-control-zoom,
+.leaflet-oldie .leaflet-control-layers,
+.leaflet-oldie .leaflet-popup-content-wrapper,
+.leaflet-oldie .leaflet-popup-tip {
+	border: 1px solid #999;
+	}
+.leaflet-div-icon {
+	background: #fff;
+	border: 1px solid #666;
+	}
+.leaflet-tooltip {
+	position: absolute;
+	padding: 6px;
+	background-color: #fff;
+	border: 1px solid #fff;
+	border-radius: 3px;
+	color: #222;
+	white-space: nowrap;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+	pointer-events: none;
+	box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+	}
+.leaflet-tooltip.leaflet-interactive {
+	cursor: pointer;
+	pointer-events: auto;
+	}
+.leaflet-tooltip-top:before,
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	position: absolute;
+	pointer-events: none;
+	border: 6px solid transparent;
+	background: transparent;
+	content: "";
+	}
+.leaflet-tooltip-bottom {
+	margin-top: 6px;
+}
+.leaflet-tooltip-top {
+	margin-top: -6px;
+}
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-top:before {
+	left: 50%;
+	margin-left: -6px;
+	}
+.leaflet-tooltip-top:before {
+	bottom: 0;
+	margin-bottom: -12px;
+	border-top-color: #fff;
+	}
+.leaflet-tooltip-bottom:before {
+	top: 0;
+	margin-top: -12px;
+	margin-left: -6px;
+	border-bottom-color: #fff;
+	}
+.leaflet-tooltip-left {
+	margin-left: -6px;
+}
+.leaflet-tooltip-right {
+	margin-left: 6px;
+}
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	top: 50%;
+	margin-top: -6px;
+	}
+.leaflet-tooltip-left:before {
+	right: 0;
+	margin-right: -12px;
+	border-left-color: #fff;
+	}
+.leaflet-tooltip-right:before {
+	left: 0;
+	margin-left: -12px;
+	border-right-color: #fff;
+	}
+@media print {
+	.leaflet-control {
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+		}
+	}
+
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<style>
+:root{
+  --navy:#0e1a30; --navy-2:#1b2a47; --ink:#0e1a30; --ink-2:#3b4763; --muted:#6c7590;
+  --line:#e3e1da; --paper:#f7f5f0; --card:#fff;
+  --yel:#ffb800; --yel-2:#ffcf4d; --yel-soft:#fff5d6; --yel-ink:#231a00;
+  --ok:#1f8a4c; --err:#c0392b; --r:16px;
+  --head:'Barlow Condensed',Impact,'Arial Narrow',sans-serif;
+  --body:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --shadow:0 1px 2px rgba(14,26,48,.06),0 8px 28px rgba(14,26,48,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+html,body{margin:0}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.5;-webkit-font-smoothing:antialiased;font-size:16px}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+img,svg{display:block}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.hz{height:8px;background:repeating-linear-gradient(-45deg,var(--yel) 0 14px,var(--navy) 14px 28px)}
+h1,h2,h3{font-family:var(--head);font-weight:800;letter-spacing:.2px;line-height:1.02;margin:0}
+.eyebrow{font-family:var(--head);font-weight:700;text-transform:uppercase;letter-spacing:1.6px;font-size:14px;color:#b38200}
+.sec{padding:72px 0}
+.sec-head{max-width:680px;margin-bottom:36px}
+.sec-head h2{font-size:clamp(34px,5vw,48px);text-transform:uppercase;margin:6px 0 12px}
+.sec-head p{color:var(--ink-2);font-size:17px;margin:0}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:14px 20px;font-weight:700;cursor:pointer;font-size:16px;text-decoration:none;transition:transform .12s,box-shadow .12s,background .15s}
+.btn:active{transform:translateY(1px)}
+.btn.yel{background:var(--yel);color:var(--yel-ink);box-shadow:0 4px 0 #c78f00}
+.btn.yel:hover{background:var(--yel-2)}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.ghost{background:#eceae3;color:var(--ink)}
+.btn.line{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+.btn:disabled{opacity:.5;cursor:default;box-shadow:none}
+
+/* Header */
+.top{position:sticky;top:0;z-index:1000;background:rgba(14,26,48,.96);backdrop-filter:blur(8px);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:800;font-size:28px;letter-spacing:.5px;text-decoration:none;text-transform:uppercase}
+.nav-links{display:flex;gap:26px;font-size:15px;font-weight:500}
+.nav-links a{text-decoration:none;color:#cfd5e4}
+.nav-links a:hover{color:#fff}
+.nav .btn{padding:10px 16px;font-size:15px;box-shadow:none}
+@media (max-width:860px){.nav-links{display:none}}
+
+/* Hero */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 500px at 85% 20%,rgba(255,184,0,.16),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(255,255,255,.05),transparent 60%)}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:64px}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr;padding-top:32px;padding-bottom:40px;gap:24px}.hero-art{max-width:380px;margin:0 auto}}
+@media (max-width:600px){.hero-art{display:none}}
+.hero h1{font-size:clamp(44px,7.4vw,84px);text-transform:uppercase}
+.hero h1 em{font-style:normal;color:var(--yel)}
+.hero .sub{font-size:clamp(17px,2vw,20px);color:#cfd5e4;margin:18px 0 26px;max-width:560px}
+.hero-form{background:#fff;border-radius:16px;padding:8px;display:flex;gap:8px;box-shadow:0 20px 50px rgba(0,0,0,.25);max-width:600px;position:relative}
+.hero-form .ac-wrap{flex:1;min-width:0}
+.hero-form input[type=text]{width:100%;border:0;box-shadow:none;outline:0;padding:14px 12px 14px 42px;font-size:16px;color:var(--ink);background:transparent;border-radius:10px}
+.hero-form .pin-ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.hero-form .btn{white-space:nowrap}
+@media (max-width:560px){.hero-form{flex-direction:column}.hero-form .btn{width:100%}}
+.hero-loc{margin-top:12px;background:none;border:0;color:var(--yel);font-weight:600;cursor:pointer;padding:4px 0;display:inline-flex;gap:6px;align-items:center;font-size:15px}
+.hero-loc:hover{text-decoration:underline}
+.hero-msg{font-size:14px;color:#cfd5e4;min-height:20px;margin-top:4px}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;font-size:14.5px;color:#e6e9f2}
+.trust span{display:flex;align-items:center;gap:8px}
+.trust svg{color:var(--yel);flex:none}
+
+/* Audience band */
+.aud{background:#fff;border-bottom:1px solid var(--line)}
+.aud-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.aud-item{padding:26px 24px;display:flex;gap:16px;align-items:flex-start;border-right:1px solid var(--line)}
+.aud-item:last-child{border-right:0}
+.aud-item b{font-family:var(--head);font-size:23px;text-transform:uppercase;display:block;line-height:1.1;margin-bottom:4px}
+.aud-item p{margin:0;color:var(--ink-2);font-size:14.5px}
+.ic-box{width:48px;height:48px;border-radius:12px;background:var(--yel-soft);display:flex;align-items:center;justify-content:center;flex:none;color:var(--navy)}
+@media (max-width:860px){.aud-grid{grid-template-columns:1fr}.aud-item{border-right:0;border-bottom:1px solid var(--line);padding:20px 4px}.aud-item:last-child{border-bottom:0}}
+
+/* Steps */
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.how-item{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;position:relative}
+.how-item::before{counter-increment:s;content:counter(s,decimal-leading-zero);font-family:var(--head);font-weight:800;font-size:56px;line-height:1;color:var(--yel);display:block;margin-bottom:10px}
+.how-item h3{font-size:24px;text-transform:uppercase;margin-bottom:6px}
+.how-item p{margin:0;color:var(--ink-2);font-size:15px}
+@media (max-width:900px){.how{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.how{grid-template-columns:1fr}}
+
+/* Formules */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.plan{background:#fff;border:1.5px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;position:relative}
+.plan.best{border-color:var(--navy);box-shadow:var(--shadow)}
+.plan .tag{position:absolute;top:-13px;left:24px;background:var(--yel);color:var(--yel-ink);font-family:var(--head);font-weight:700;text-transform:uppercase;letter-spacing:.8px;font-size:14px;padding:4px 10px;border-radius:6px}
+.plan h3{font-size:30px;text-transform:uppercase}
+.plan .for{color:var(--muted);font-size:14.5px;margin:6px 0 16px}
+.plan ul{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:9px;font-size:15px}
+.plan li{display:flex;gap:10px;align-items:flex-start}
+.plan li svg{flex:none;margin-top:3px;color:var(--ok)}
+.plan li.no{color:var(--muted)}
+.plan li.no svg{color:#b9bdc8}
+.plan .btn{margin-top:auto}
+@media (max-width:900px){.plans{grid-template-columns:1fr}}
+
+/* Devis */
+.devis{background:linear-gradient(180deg,var(--paper) 0,#efece4 100%)}
+.devis-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+@media (max-width:980px){.devis-grid{grid-template-columns:1fr}.live{display:none}}
+.wiz{background:#fff;border-radius:20px;box-shadow:var(--shadow);border:1px solid var(--line);overflow:clip}
+.wiz-head{padding:20px 24px 16px;border-bottom:1px solid var(--line)}
+.dots{display:flex;gap:6px;margin-bottom:12px}
+.dots i{flex:1;height:6px;border-radius:99px;background:#ebe8e0;transition:background .25s}
+.dots i.is-done{background:var(--navy)}
+.dots i.is-cur{background:var(--yel)}
+.wiz-title{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.wiz-title b{font-family:var(--head);font-size:15px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);font-weight:700}
+.wiz-title span{font-size:13px;color:var(--muted)}
+.wiz-body{padding:24px}
+.mlive{display:none;margin-top:12px;background:var(--navy);color:#fff;border-radius:10px;padding:9px 12px;font-size:13.5px;gap:14px;flex-wrap:wrap}
+.mlive b{color:var(--yel);font-family:var(--head);font-size:18px;font-weight:700}
+@media (max-width:980px){.mlive.show{display:flex}}
+.step{display:none;animation:in .25s ease}
+.step.active{display:block}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.step h3{font-size:clamp(28px,4vw,36px);text-transform:uppercase;margin-bottom:6px}
+.lead{color:var(--ink-2);margin:0 0 20px}
+.wiz-actions{position:sticky;bottom:0;z-index:600;display:flex;gap:10px;padding:14px 24px calc(14px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-top:1px solid var(--line)}
+.wiz-actions .btn.yel{flex:1}
+.err-msg{color:var(--err);font-size:14px;margin-top:10px;min-height:20px}
+
+label.f{display:block;font-weight:600;font-size:14px;margin:0 0 7px}
+.hint{font-size:13px;color:var(--muted);margin-top:6px}
+.field{margin-bottom:18px}
+.field:last-child{margin-bottom:0}
+input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],select,textarea{
+  width:100%;border:1.5px solid var(--line);border-radius:10px;padding:12px 13px;background:#fff;font-size:16px;outline:none;transition:border-color .15s,box-shadow .15s}
+textarea{min-height:130px;resize:vertical}
+.wiz input:focus,.wiz select:focus,.wiz textarea:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(14,26,48,.08)}
+.invalid{border-color:var(--err)!important}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.row{grid-template-columns:1fr}}
+.block{border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.block:last-child{margin-bottom:0}
+
+/* Options */
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.opt{position:relative;display:flex;flex-direction:column;gap:8px;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+.opt:hover{border-color:#bfbcb1}
+.opt .oi{color:var(--navy)}
+.opt b{font-size:15px;line-height:1.25}
+.opt small{color:var(--muted);font-size:12.5px;line-height:1.3}
+.opt[aria-pressed=true]{border-color:var(--navy);background:var(--yel-soft)}
+.opt[aria-pressed=true]::after{content:"";position:absolute;top:10px;right:10px;width:20px;height:20px;border-radius:50%;background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffb800' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/13px no-repeat}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg .opt{flex-direction:row;align-items:center;padding:9px 14px;border-radius:99px;font-size:14.5px}
+.seg .opt b{font-size:14.5px;font-weight:600}
+.seg .opt[aria-pressed=true]::after{display:none}
+.tabs{display:inline-flex;background:#efede6;border-radius:12px;padding:4px;margin-bottom:16px}
+.tabs button{border:0;background:transparent;padding:9px 18px;border-radius:9px;font-weight:600;cursor:pointer;color:var(--ink-2)}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.face-row{margin-bottom:12px}
+.face-row:last-child{margin-bottom:0}
+.face-lbl{font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:6px}
+.plan-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:620px){.plan-pick{grid-template-columns:1fr}}
+
+/* Localisation & carte */
+.loc-btn{width:100%;margin-bottom:6px}
+.ac-wrap{position:relative}
+.ac{list-style:none;margin:6px 0 0;padding:4px;position:absolute;left:0;right:0;top:100%;background:#fff;border:1.5px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(14,26,48,.16);z-index:1100;display:none;max-height:280px;overflow:auto;color:var(--ink);text-align:left}
+.ac.show{display:block}
+.ac li{padding:10px 12px;border-radius:8px;cursor:pointer;font-size:15px}
+.ac li small{display:block;color:var(--muted);font-size:12.5px}
+.ac li[aria-selected=true],.ac li:hover{background:var(--yel-soft)}
+.map-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.layer-toggle{display:inline-flex;background:#efede6;border-radius:9px;padding:3px}
+.layer-toggle button{border:0;background:transparent;padding:6px 11px;border-radius:7px;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink-2)}
+.layer-toggle button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.map-box{position:relative;border-radius:12px;overflow:hidden;border:1.5px solid var(--line)}
+#map{height:min(50vh,360px);background:#e4e7ec}
+.map-off{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;background:#f1efe9;color:var(--ink-2);font-size:14px;line-height:1.6;z-index:500;padding:20px}
+.map-off.show{display:flex}
+.vtx{width:14px;height:14px;border-radius:50%;background:var(--yel);border:2.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.measure{margin-top:10px}
+.measure>.btn{width:100%}
+.measure-on{display:none;background:var(--yel-soft);border:1px solid #f0d47e;border-radius:12px;padding:14px}
+.measure.active>.btn{display:none}
+.measure.active .measure-on{display:block}
+.measure-on p{margin:0 0 6px;font-size:14px}
+.measure-val{font-size:15px;margin-bottom:10px}
+.measure-val b{font-family:var(--head);font-size:24px}
+.measure-actions{display:flex;gap:8px;flex-wrap:wrap}
+.measure-actions .btn{padding:10px 14px;font-size:14px;box-shadow:none}
+.measure-actions .navy{flex:1}
+#map.measuring{cursor:crosshair}
+.ok-msg{color:var(--ok);font-weight:600}
+
+/* Live estimate */
+.live{position:sticky;top:84px;background:var(--navy);color:#fff;border-radius:20px;padding:22px;overflow:hidden}
+.live::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:repeating-linear-gradient(-45deg,var(--yel) 0 14px,var(--navy) 14px 28px)}
+.live h4{font-family:var(--head);text-transform:uppercase;letter-spacing:1.2px;font-size:16px;color:#aeb6ca;margin:0 0 14px;font-weight:700}
+.live-art{margin:0 auto 16px;max-width:220px}
+.lv{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-top:1px solid rgba(255,255,255,.1);font-size:14px;color:#cfd5e4;gap:10px}
+.lv b{font-family:var(--head);font-size:24px;color:#fff;font-weight:700;text-align:right}
+.lv b.y{color:var(--yel)}
+.live .budget{margin-top:6px;background:rgba(255,184,0,.12);border:1px solid rgba(255,184,0,.35);border-radius:12px;padding:12px}
+.live .budget span{font-size:12.5px;color:#cfd5e4;display:block}
+.live .budget b{font-family:var(--head);font-size:30px;color:var(--yel);display:block;line-height:1.1;margin:2px 0}
+.live small{display:block;color:#8f99b3;font-size:12px;margin-top:12px;line-height:1.4}
+
+/* Summary (step 6) */
+.estimate{background:var(--navy);color:#fff;border-radius:16px;padding:20px;margin-bottom:16px}
+.estimate h4{margin:0 0 12px;font-family:var(--head);font-size:16px;font-weight:700;color:#aeb6ca;text-transform:uppercase;letter-spacing:1.2px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:620px){.kpis{grid-template-columns:1fr 1fr}}
+.kpi{background:rgba(255,255,255,.07);border-radius:10px;padding:12px}
+.kpi b{display:block;font-family:var(--head);font-size:26px;color:var(--yel);line-height:1.1}
+.kpi span{font-size:12.5px;color:#cfd5e4}
+.estimate .note{font-size:12.5px;color:#8f99b3;margin:12px 0 0}
+.alert{background:var(--yel-soft);border:1px solid #f0d47e;border-radius:10px;padding:10px 12px;font-size:13.5px;margin-top:10px;color:var(--ink)}
+.recap dl{display:grid;grid-template-columns:140px 1fr;gap:8px 14px;margin:0;font-size:14.5px}
+@media (max-width:560px){.recap dl{grid-template-columns:1fr}.recap dd{margin-bottom:6px}}
+.recap dt{color:var(--muted)}
+.recap dd{margin:0;white-space:pre-wrap;word-break:break-word}
+.recap-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.recap-h b{font-family:var(--head);text-transform:uppercase;font-size:20px}
+.link{border:0;background:none;color:var(--ink-2);text-decoration:underline;cursor:pointer;font-size:14px;padding:0}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink-2)}
+.check input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--navy)}
+.done{text-align:center;padding:24px 4px}
+.done .big{width:72px;height:72px;border-radius:50%;background:var(--yel);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;color:var(--navy)}
+pre.copy{white-space:pre-wrap;background:#faf9f6;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px;text-align:left;max-height:260px;overflow:auto}
+
+/* Pourquoi */
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.why-item{padding:4px}
+.why-item .ic-box{margin-bottom:14px}
+.why-item h3{font-size:24px;text-transform:uppercase;margin-bottom:6px}
+.why-item p{margin:0;color:var(--ink-2);font-size:15px}
+@media (max-width:900px){.why{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.why{grid-template-columns:1fr}}
+
+/* Voirie band */
+.voirie{background:var(--navy);color:#fff;border-radius:22px;padding:36px;display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:center;position:relative;overflow:hidden}
+.voirie h2{font-size:clamp(30px,4vw,42px);text-transform:uppercase;margin-bottom:10px}
+.voirie h2 em{font-style:normal;color:var(--yel)}
+.voirie p{color:#cfd5e4;margin:0}
+.voirie .btn{justify-self:end}
+@media (max-width:800px){.voirie{grid-template-columns:1fr;padding:26px}.voirie .btn{justify-self:stretch}}
+
+/* FAQ */
+.faq{max-width:820px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 20px;margin-bottom:10px}
+.faq summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:600;font-size:16.5px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--head);font-size:30px;line-height:1;color:#b38200;transition:transform .2s;flex:none}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 18px;color:var(--ink-2);font-size:15.5px}
+
+/* Final CTA + footer */
+.final{background:var(--yel);color:var(--yel-ink)}
+.final .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-top:48px;padding-bottom:48px;flex-wrap:wrap}
+.final h2{font-size:clamp(34px,5vw,52px);text-transform:uppercase}
+.final p{margin:6px 0 0;font-size:17px}
+.final .btn.navy{padding:16px 26px;font-size:17px}
+footer{background:var(--navy);color:#aeb6ca;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:28px;padding-bottom:28px}
+footer .logo{color:#fff;font-size:22px}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="top">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Echafo, accueil">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="2" width="3.5" height="26" fill="#ffb800"/><rect x="23.5" y="2" width="3.5" height="26" fill="#ffb800"/><rect x="3" y="8" width="24" height="3" fill="#fff"/><rect x="3" y="17" width="24" height="3" fill="#fff"/><path d="M6.5 11 23.5 17" stroke="#fff" stroke-width="1.8"/><path d="M6.5 20 23.5 26" stroke="#fff" stroke-width="1.8"/></svg>
+      Echafo
+    </a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="#comment">Comment ça marche</a><a href="#formules">Formules</a><a href="#pros">Pourquoi Echafo</a><a href="#faq">Questions</a>
+    </nav>
+    <a class="btn yel" href="#devis">Devis gratuit</a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow" style="color:var(--yel)">Location d'échafaudage · Façade · Toiture · Intérieur</div>
+      <h1 style="margin-top:10px">Votre échafaudage <em>chiffré</em> en 3 minutes.</h1>
+      <p class="sub">Indiquez l'adresse du chantier, décrivez vos travaux : on dimensionne l'échafaudage et on vous envoie un devis clair. Location seule ou clé en main, pose et dépose comprises.</p>
+      <form class="hero-form" id="heroForm" autocomplete="off">
+        <div class="ac-wrap">
+          <svg class="pin-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <input type="text" id="heroAddr" placeholder="Adresse du chantier" aria-label="Adresse du chantier" role="combobox" aria-expanded="false" aria-controls="heroAc">
+          <ul class="ac" id="heroAc" role="listbox"></ul>
+        </div>
+        <button class="btn yel" type="submit">Commencer mon devis →</button>
+      </form>
+      <button type="button" class="hero-loc" id="heroLocate"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>Je suis sur le chantier : me localiser</button>
+      <div class="hero-msg" id="heroMsg"></div>
+      <div class="trust">
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>Devis gratuit, sans engagement</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>Autorisation de voirie : on vous accompagne</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>Monteurs formés, réception avant usage</span>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 420 420" width="100%">
+        <defs><pattern id="hzp" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="10" height="20" fill="#ffb800"/><rect x="10" width="10" height="20" fill="#0e1a30"/></pattern></defs>
+        <rect x="30" y="398" width="360" height="10" fill="url(#hzp)" rx="2"/>
+        <!-- building -->
+        <path d="M80 120 L210 50 L340 120 Z" fill="#33456b"/>
+        <rect x="245" y="60" width="26" height="45" fill="#2a3a5c"/>
+        <rect x="90" y="120" width="240" height="278" fill="#e9e4d8"/>
+        <rect x="90" y="120" width="240" height="10" fill="#d6cfbf"/>
+        <g fill="#8fa3c4"><rect x="115" y="150" width="40" height="52" rx="2"/><rect x="190" y="150" width="40" height="52" rx="2"/><rect x="265" y="150" width="40" height="52" rx="2"/><rect x="115" y="236" width="40" height="52" rx="2"/><rect x="190" y="236" width="40" height="52" rx="2"/><rect x="265" y="236" width="40" height="52" rx="2"/><rect x="115" y="322" width="40" height="52" rx="2"/><rect x="265" y="322" width="40" height="52" rx="2"/></g>
+        <rect x="188" y="318" width="44" height="80" fill="#33456b" rx="2"/>
+        <!-- fresh paint zone -->
+        <rect x="90" y="130" width="120" height="268" fill="#fff4d6" opacity=".55"/>
+        <!-- scaffold -->
+        <g stroke="#ffb800" stroke-width="5" stroke-linecap="round">
+          <line x1="60" y1="110" x2="60" y2="398"/><line x1="140" y1="110" x2="140" y2="398"/><line x1="220" y1="110" x2="220" y2="398"/><line x1="300" y1="110" x2="300" y2="398"/><line x1="360" y1="110" x2="360" y2="398"/>
+        </g>
+        <g stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".95">
+          <line x1="60" y1="215" x2="140" y2="128"/><line x1="140" y1="300" x2="220" y2="215"/><line x1="220" y1="215" x2="300" y2="128"/><line x1="300" y1="390" x2="360" y2="300"/><line x1="60" y1="390" x2="140" y2="300"/>
+        </g>
+        <g fill="#0e1a30"><rect x="52" y="122" width="316" height="9" rx="2"/><rect x="52" y="208" width="316" height="9" rx="2"/><rect x="52" y="294" width="316" height="9" rx="2"/></g>
+        <g stroke="#ffb800" stroke-width="3"><line x1="52" y1="104" x2="368" y2="104"/><line x1="52" y1="190" x2="368" y2="190"/><line x1="52" y1="276" x2="368" y2="276"/></g>
+        <!-- worker -->
+        <g transform="translate(166 160)"><circle cx="10" cy="8" r="7" fill="#f2c9a5"/><path d="M2 6a8 8 0 0 1 16 0z" fill="#ffb800"/><rect x="3" y="15" width="14" height="22" rx="4" fill="#ff7a00"/><rect x="4" y="36" width="5" height="12" fill="#0e1a30"/><rect x="11" y="36" width="5" height="12" fill="#0e1a30"/><path d="M17 20l14 -10" stroke="#ff7a00" stroke-width="4" stroke-linecap="round"/><rect x="29" y="2" width="5" height="14" rx="2" fill="#5b6b8c"/></g>
+        <!-- measure tag -->
+        <g transform="translate(292 18)"><rect width="112" height="50" rx="10" fill="#fff"/><text x="56" y="22" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#6c7590">Surface estimée</text><text x="56" y="42" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="20" fill="#0e1a30">124 m²</text></g>
+      </svg>
+    </div>
+  </div>
+  <div class="hz"></div>
+</section>
+
+<!-- ============ POUR QUI ============ -->
+<section class="aud">
+  <div class="wrap aud-grid">
+    <div class="aud-item"><div class="ic-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></div><div><b>Artisans du bâtiment</b><p>Ravaleurs, peintres, couvreurs, façadiers, entreprises d'isolation par l'extérieur : un échafaudage prêt quand votre équipe arrive.</p></div></div>
+    <div class="aud-item"><div class="ic-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2"/></svg></div><div><b>Syndics &amp; gestionnaires</b><p>Ravalement, rénovation énergétique, entretien de copropriété : un interlocuteur unique, des documents en règle.</p></div></div>
+    <div class="aud-item"><div class="ic-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></div><div><b>Particuliers</b><p>Façade, toiture, pignon de votre maison : on vous conseille le bon matériel et on s'occupe des démarches.</p></div></div>
+  </div>
+</section>
+
+<!-- ============ COMMENT ÇA MARCHE ============ -->
+<section class="sec" id="comment">
+  <div class="wrap">
+    <div class="sec-head"><div class="eyebrow">Comment ça marche</div><h2>Du devis au démontage, sans prise de tête</h2><p>Un chantier d'échafaudage suit toujours les mêmes étapes. On les prend en charge pour vous.</p></div>
+    <div class="how">
+      <div class="how-item"><h3>Décrivez</h3><p>Adresse, type de travaux, hauteur, longueur de façade, durée. Mesurez même votre façade sur la vue satellite.</p></div>
+      <div class="how-item"><h3>Recevez votre devis</h3><p>Chiffrage au m² de façade selon la durée, la formule et l'accès au chantier. Clair, détaillé, sans surprise.</p></div>
+      <div class="how-item"><h3>On prépare</h3><p>Autorisation de voirie si l'échafaudage est sur le trottoir, livraison, montage et réception avant utilisation.</p></div>
+      <div class="how-item"><h3>On démonte</h3><p>Fin de chantier ? On vient démonter et reprendre le matériel. Prolongation possible à la semaine.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FORMULES ============ -->
+<section class="sec" id="formules" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><div class="eyebrow">Nos formules</div><h2>Choisissez votre niveau de service</h2><p>Vous montez vous-même ou vous voulez que tout soit fait : à vous de voir.</p></div>
+    <div class="plans">
+      <div class="plan">
+        <h3>Location seule</h3>
+        <p class="for">Vous avez du personnel formé au montage.</p>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>Matériel conforme, vérifié</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>Retrait au dépôt</li>
+          <li class="no"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 6l12 12M18 6L6 18"/></svg>Livraison</li>
+          <li class="no"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 6l12 12M18 6L6 18"/></svg>Montage et démontage</li>
+        </ul>
+        <button type="button" class="btn ghost" data-plan="seule">Choisir cette formule</button>
+      </div>
+      <div class="plan">
+        <h3>Location + livraison</h3>
+        <p class="for">Vous montez, on livre et on reprend sur le chantier.</p>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>Matériel conforme, vérifié</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>Livraison et reprise sur chantier</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>Plan de montage fourni</li>
+          <li class="no"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 6l12 12M18 6L6 18"/></svg>Montage et démontage</li>
+        </ul>
+        <button type="button" class="btn ghost" data-plan="livraison">Choisir cette formule</button>
+      </div>
+      <div class="plan best">
+        <span class="tag">Recommandé</span>
+        <h3>Clé en main</h3>
+        <p class="for">Vous vous concentrez sur vos travaux, on gère l'échafaudage.</p>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>Livraison, montage, démontage</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>Monteurs formés, réception avant usage</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>Aide à l'autorisation de voirie</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>Protections : bâches, filets, garde-corps</li>
+        </ul>
+        <button type="button" class="btn yel" data-plan="cle">Choisir cette formule</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEVIS ============ -->
+<section class="sec devis" id="devis">
+  <div class="wrap">
+    <div class="sec-head"><div class="eyebrow">Devis gratuit</div><h2>Dimensionnez votre échafaudage</h2><p>6 étapes, 3 minutes. Vous voyez l'estimation se construire au fur et à mesure.</p></div>
+    <div class="devis-grid">
+      <form class="wiz" id="f" novalidate>
+        <div class="wiz-head">
+          <div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="wiz-title"><b id="stepName">Étape 1 · Adresse</b><span id="stepPct"></span></div>
+          <div class="mlive" id="mlive" aria-live="polite"></div>
+        </div>
+        <div class="wiz-body">
+
+          <!-- 1. Adresse -->
+          <section class="step active" data-name="Adresse">
+            <h3>Où est le chantier ?</h3>
+            <p class="lead">L'adresse exacte nous permet de vérifier l'accès et le besoin d'autorisation de voirie.</p>
+            <button type="button" class="btn yel loc-btn" id="locateBtn">📍 Me localiser automatiquement</button>
+            <div class="hint" id="locateMsg" style="text-align:center;margin:0 0 16px">Idéal si vous êtes sur place.</div>
+            <div class="field">
+              <label class="f" for="address">Adresse complète *</label>
+              <div class="ac-wrap"><input type="text" id="address" name="address" autocomplete="off" placeholder="Commencez à taper : 12 rue des Lilas…" role="combobox" aria-expanded="false" aria-controls="acList">
+                <ul class="ac" id="acList" role="listbox"></ul>
+              </div>
+            </div>
+            <div class="field">
+              <div class="map-head">
+                <label class="f" style="margin:0">Placez le repère sur le bâtiment</label>
+                <div class="layer-toggle" role="group" aria-label="Fond de carte">
+                  <button type="button" data-layer="sat" aria-pressed="true">Satellite</button><button type="button" data-layer="plan" aria-pressed="false">Plan</button>
+                </div>
+              </div>
+              <div class="map-box">
+                <div id="map"></div>
+                <div class="map-off" id="mapOff"><div>🗺️<br>La carte s'affichera sur le site en ligne.<br><small>Saisissez l'adresse ci-dessus.</small></div></div>
+              </div>
+              <div class="hint" id="mapHint">Touchez la carte ou déplacez le repère pour viser le bon bâtiment.</div>
+              <div class="measure" id="measureBox">
+                <button type="button" class="btn ghost" id="measureBtn">📏 Mesurer la façade sur la carte</button>
+                <div class="measure-on" id="measureOn">
+                  <p>Touchez les angles de la façade, l'un après l'autre, sur la vue satellite.</p>
+                  <div class="measure-val">Longueur : <b id="measureVal">0 m</b></div>
+                  <div class="measure-actions">
+                    <button type="button" class="btn ghost" id="measureUndo">Annuler le point</button>
+                    <button type="button" class="btn ghost" id="measureCancel">Fermer</button>
+                    <button type="button" class="btn navy" id="measureUse" disabled>Utiliser</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="field"><label class="f" for="addr2">Complément</label><input type="text" id="addr2" name="addr2" placeholder="Bâtiment, cour, digicode…"></div>
+              <div class="field"><label class="f" for="clientType">Vous êtes</label>
+                <select id="clientType" name="clientType"><option>Artisan / entreprise du bâtiment</option><option>Particulier</option><option>Syndic / copropriété</option><option>Bailleur / collectivité</option><option>Autre professionnel</option></select>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. Travaux -->
+          <section class="step" data-name="Travaux">
+            <h3>Quels travaux ?</h3>
+            <p class="lead">Choisissez un ou plusieurs types de travaux.</p>
+            <div class="tabs" role="group" aria-label="Lieu des travaux">
+              <button type="button" data-loc="ext" aria-pressed="true">Extérieur</button>
+              <button type="button" data-loc="int" aria-pressed="false">Intérieur</button>
+            </div>
+            <div class="opts" id="projOpts"></div>
+            <div class="err-msg" id="err2"></div>
+          </section>
+
+          <!-- 3. Structure -->
+          <section class="step" data-name="Structure">
+            <h3>La structure</h3>
+            <p class="lead">Des ordres de grandeur suffisent : nous affinons ensuite avec vous.</p>
+            <div class="block">
+              <div class="field"><label class="f">Type de bâtiment</label><div class="seg" id="bldOpts"></div></div>
+              <div class="row">
+                <div class="field"><label class="f" for="floors">Étages (hors rez-de-chaussée)</label><input type="number" id="floors" name="floors" min="0" max="30" inputmode="numeric" placeholder="ex. 2"></div>
+                <div class="field"><label class="f" for="height">Hauteur de travail (m)</label><input type="number" id="height" name="height" min="1" max="100" step="0.5" inputmode="decimal" placeholder="calculée si vide"><div class="hint">Point le plus haut à atteindre.</div></div>
+              </div>
+              <div class="row">
+                <div class="field"><label class="f" for="length">Longueur à équiper (m)</label><input type="number" id="length" name="length" min="1" max="500" step="0.5" inputmode="decimal" placeholder="ex. 12"><div class="hint">Total des façades concernées.</div></div>
+                <div class="field"><label class="f" for="faces">Nombre de façades</label><select id="faces" name="faces"><option>1</option><option>2</option><option>3</option><option>4 (tour complet)</option></select></div>
+              </div>
+            </div>
+            <div class="block">
+              <div class="field"><label class="f" id="groundLbl">Où sera posé l'échafaudage ?</label><div id="groundOpts"></div></div>
+              <div class="field"><label class="f">Contraintes particulières</label><div class="seg" id="constrOpts"></div></div>
+            </div>
+          </section>
+
+          <!-- 4. Planning & formule -->
+          <section class="step" data-name="Planning">
+            <h3>Planning et formule</h3>
+            <p class="lead">La durée est le premier facteur de prix. Pour un échafaudage de façade monté, comptez en général 1 mois minimum.</p>
+            <div class="block">
+              <div class="row">
+                <div class="field"><label class="f" for="start">Début souhaité</label><input type="date" id="start" name="start"><div class="hint" id="startHint"></div></div>
+                <div class="field"><label class="f" for="duration">Durée estimée</label>
+                  <select id="duration" name="duration"><option value="">Je ne sais pas</option><option value="1">Moins d'1 semaine</option><option value="2">1 à 2 semaines</option><option value="4">2 à 4 semaines</option><option value="8">1 à 2 mois</option><option value="12">Plus de 2 mois</option></select>
+                </div>
+              </div>
+            </div>
+            <label class="f">Formule</label>
+            <div class="plan-pick" id="serviceOpts"></div>
+          </section>
+
+          <!-- 5. Description -->
+          <section class="step" data-name="Détails">
+            <h3>Un mot sur votre projet ?</h3>
+            <p class="lead">Facultatif, mais utile : nature des travaux, accès, obstacles (balcon, véranda, arbres, câbles…).</p>
+            <div class="field">
+              <label class="f" for="desc">Description</label>
+              <textarea id="desc" name="desc" placeholder="Ex. Ravalement de la façade côté rue, accès par le trottoir, balcon au 1er étage…"></textarea>
+              <div class="hint">Vous pourrez nous envoyer des photos en réponse au devis.</div>
+            </div>
+          </section>
+
+          <!-- 6. Récap & contact -->
+          <section class="step" data-name="Récapitulatif">
+            <h3>Votre estimation</h3>
+            <p class="lead">Dimensionnement indicatif, confirmé dans votre devis.</p>
+            <div class="estimate">
+              <h4>Dimensionnement indicatif</h4>
+              <div class="kpis">
+                <div class="kpi"><b id="kSurf">—</b><span>Surface d'échafaudage</span></div>
+                <div class="kpi"><b id="kHeight">—</b><span>Hauteur de travail</span></div>
+                <div class="kpi"><b id="kType">—</b><span>Matériel conseillé</span></div>
+                <div class="kpi"><b id="kBudget">—</b><span id="kBudgetLbl">Budget indicatif HT</span></div>
+              </div>
+              <div id="kAlerts"></div>
+              <p class="note">Surface = longueur × (hauteur + 1 m). Estimation automatique, non contractuelle.</p>
+            </div>
+            <div class="block recap">
+              <div class="recap-h"><b>Votre projet</b><button type="button" class="link" data-goto="0">Modifier</button></div>
+              <dl id="recap"></dl>
+            </div>
+            <div class="block">
+              <div class="recap-h"><b>Où envoyer le devis ?</b></div>
+              <div class="row">
+                <div class="field"><label class="f" for="name">Nom *</label><input type="text" id="name" name="name" autocomplete="name"></div>
+                <div class="field"><label class="f" for="company">Entreprise</label><input type="text" id="company" name="company" autocomplete="organization" placeholder="Facultatif"></div>
+              </div>
+              <div class="row">
+                <div class="field"><label class="f" for="phone">Téléphone *</label><input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel"></div>
+                <div class="field"><label class="f" for="email">E-mail *</label><input type="email" id="email" name="email" autocomplete="email"></div>
+              </div>
+              <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Ne pas remplir <input type="text" id="website" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+              <div class="field"><label class="check"><input type="checkbox" id="consent"> J'accepte d'être recontacté au sujet de cette demande. Mes données servent uniquement à établir le devis.</label></div>
+              <div class="err-msg" id="err6"></div>
+            </div>
+          </section>
+
+          <!-- Confirmation -->
+          <section class="step" data-name="Envoyé">
+            <div class="done">
+              <div class="big"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></div>
+              <h3>Demande envoyée</h3>
+              <p class="lead" id="doneMsg">Merci ! Nous revenons vers vous rapidement avec votre devis.</p>
+              <div id="copyBox" style="display:none;text-align:left">
+                <p class="hint">Récapitulatif de votre demande :</p>
+                <pre class="copy" id="copyText"></pre>
+                <button type="button" class="btn ghost" id="copyBtn">Copier le récapitulatif</button>
+              </div>
+              <p style="margin-top:20px"><button type="button" class="btn ghost" id="restart">Nouvelle demande</button></p>
+            </div>
+          </section>
+        </div>
+        <div class="wiz-actions" id="actions">
+          <button type="button" class="btn ghost" id="prev">Retour</button>
+          <button type="button" class="btn yel" id="next">Continuer</button>
+        </div>
+      </form>
+
+      <aside class="live" aria-live="polite">
+        <h4>Votre échafaudage</h4>
+        <svg class="live-art" viewBox="0 0 220 150" id="liveArt" aria-hidden="true"></svg>
+        <div class="lv"><span>Surface</span><b class="y" id="lSurf">—</b></div>
+        <div class="lv"><span>Hauteur de travail</span><b id="lHeight">—</b></div>
+        <div class="lv"><span>Longueur</span><b id="lLen">—</b></div>
+        <div class="lv"><span>Matériel conseillé</span><b id="lType">—</b></div>
+        <div class="lv"><span>Durée</span><b id="lDur">—</b></div>
+        <div class="budget" id="lBudgetBox"><span>Budget indicatif clé en main</span><b id="lBudget">—</b><span id="lBudgetNote">Renseignez hauteur et longueur</span></div>
+        <small>Estimation automatique à partir des fourchettes de prix du marché. Votre devis précise le prix exact.</small>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ POURQUOI ============ -->
+<section class="sec" id="pros">
+  <div class="wrap">
+    <div class="sec-head"><div class="eyebrow">Pourquoi Echafo</div><h2>Nos engagements</h2><p>Les devis d'échafaudage sont souvent lents et opaques. On a voulu faire l'inverse.</p></div>
+    <div class="why">
+      <div class="why-item"><div class="ic-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Rapide</h3><p>Devis en ligne en 3 minutes, sans attendre une visite pour un chantier simple.</p></div>
+      <div class="why-item"><div class="ic-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div><h3>Transparent</h3><p>Prix au m² de façade, durée, formule, transport : chaque ligne est expliquée.</p></div>
+      <div class="why-item"><div class="ic-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/></svg></div><h3>Sûr</h3><p>Montage par des monteurs formés, réception de l'échafaudage avant utilisation, matériel contrôlé.</p></div>
+      <div class="why-item"><div class="ic-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></div><h3>Tous chantiers</h3><p>Façade, toiture, pignon, cage d'escalier, grand volume : échafaudage de façade, multidirectionnel ou roulant.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding:0 0 72px">
+  <div class="wrap">
+    <div class="voirie">
+      <div>
+        <div class="eyebrow" style="color:var(--yel)">Échafaudage sur le trottoir ?</div>
+        <h2>L'autorisation de voirie, c'est souvent <em>le vrai délai</em>.</h2>
+        <p>Dès que l'échafaudage empiète sur la voie publique, il faut une autorisation de la mairie, avec en général 2 à 4 semaines d'instruction. On la repère dès votre demande et on vous aide à la constituer.</p>
+      </div>
+      <a class="btn yel" href="#devis">Vérifier pour mon chantier</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="sec" id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><div class="eyebrow">Questions fréquentes</div><h2>Bon à savoir</h2></div>
+    <div class="faq">
+      <details><summary>Comment est calculé le prix d'un échafaudage ?</summary><p>Au m² de façade équipée (longueur × hauteur), selon la durée de location, la formule choisie (location seule, avec livraison ou clé en main) et la distance entre le dépôt et le chantier. Pour la formule clé en main, le montage et le démontage représentent une part importante du budget : c'est pourquoi la durée minimale est en général d'un mois.</p></details>
+      <details><summary>Quelle est la durée minimale de location ?</summary><p>Pour un échafaudage de façade monté, comptez en général un mois minimum, prolongeable à la semaine. Pour un échafaudage roulant (intérieur, petits travaux), la location peut être beaucoup plus courte.</p></details>
+      <details><summary>Faut-il une autorisation pour installer un échafaudage ?</summary><p>Oui, dès qu'il empiète sur le trottoir ou la voie publique : il faut une autorisation d'occupation temporaire délivrée par la mairie, souvent soumise à une redevance. L'instruction prend en général 2 à 4 semaines. Sur un terrain privé (jardin, cour), elle n'est pas nécessaire.</p></details>
+      <details><summary>Quel type d'échafaudage pour mon chantier ?</summary><p>L'échafaudage de façade à cadres convient à la majorité des ravalements, peintures et isolations par l'extérieur. Le multidirectionnel s'adapte aux formes complexes (bâtiments anciens, sols en pente, toitures). Le roulant est fait pour l'intérieur et les petites hauteurs. Le formulaire vous fait une recommandation, confirmée dans le devis.</p></details>
+      <details><summary>Qui monte l'échafaudage ?</summary><p>En formule clé en main, des monteurs formés livrent, montent et réceptionnent l'échafaudage avant que vos équipes l'utilisent, puis le démontent en fin de chantier. En location seule ou avec livraison, le montage est réalisé par votre personnel, qui doit être formé à cet effet.</p></details>
+      <details><summary>Combien de temps à l'avance faut-il réserver ?</summary><p>Le plus tôt possible : au printemps et en été, les délais peuvent atteindre plusieurs semaines. Si une autorisation de voirie est nécessaire, ajoutez son délai d'instruction.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <div><h2>Votre chantier commence ici.</h2><p>Devis gratuit et sans engagement, en 3 minutes.</p></div>
+    <a class="btn navy" href="#devis">Faire mon devis →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="logo">Echafo</span>
+    <span>Location, pose et dépose d'échafaudages · Façade · Toiture · Intérieur</span>
+    <span>© <span id="yr"></span> Echafo</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('#yr').textContent=new Date().getFullYear();
+
+/* ---------- Configuration ---------- */
+const CONFIG={
+  priceCleEnMain:[15,25],   // €/m²/mois HT, fourchette de marché pour la formule clé en main (à valider)
+  minMonths:1,              // durée minimale facturée pour un échafaudage de façade monté
+  showBudget:true,          // afficher le budget indicatif
+  endpoint:''               // adresse du service de formulaire (ex. https://formspree.io/f/XXXXXXX). Vide = récapitulatif à copier
+};
+
+/* ---------- Icônes ---------- */
+const P={
+  facade:'<rect x="4" y="3" width="16" height="18"/><path d="M8 7h3v3H8zM13 7h3v3h-3zM8 13h3v3H8zM13 13h3v3h-3z"/>',
+  roof:'<path d="M2 12l10-8 10 8"/><path d="M5 10v10h14V10"/>',
+  ite:'<rect x="5" y="3" width="10" height="18"/><path d="M15 3h4v18h-4M17 6v2M17 11v2M17 16v2"/>',
+  window:'<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M12 3v18M5 12h14"/>',
+  frame:'<path d="M3 20L12 4l9 16"/><path d="M7 13h10M12 4v16"/>',
+  chimney:'<path d="M3 21V11l9-7 9 7v10z"/><path d="M15 7V3h3v6"/>',
+  wall:'<path d="M3 5h18v14H3z"/><path d="M3 10h18M3 15h18M9 5v5M15 10v5M9 15v4"/>',
+  plus:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+  ceiling:'<path d="M3 4h18"/><path d="M12 8v12M8 12l4-4 4 4"/>',
+  stairs:'<path d="M3 21h5v-5h5v-5h5V6h3"/>',
+  hall:'<path d="M3 21V9l9-6 9 6v12"/><path d="M7 21v-8h10v8"/>',
+  bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/>'
+};
+const ico=(k,s=24)=>`<svg class="oi" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${P[k]||P.plus}</svg>`;
+
+/* ---------- Données ---------- */
+const PROJECTS={
+  ext:[
+    {id:'ravalement',ic:'facade',t:'Ravalement de façade',d:'Nettoyage, enduit, peinture'},
+    {id:'toiture',ic:'roof',t:'Toiture / couverture',d:'Tuiles, zinguerie, gouttières'},
+    {id:'ite',ic:'ite',t:'Isolation par l\'extérieur',d:'ITE, bardage'},
+    {id:'menuiseries',ic:'window',t:'Fenêtres / volets',d:'Pose, remplacement'},
+    {id:'charpente',ic:'frame',t:'Charpente / ossature',d:'Construction, extension'},
+    {id:'cheminee',ic:'chimney',t:'Cheminée / souche',d:'Réfection, ramonage'},
+    {id:'pignon',ic:'wall',t:'Pignon / mur mitoyen',d:'Mur aveugle, joints'},
+    {id:'autre_ext',ic:'plus',t:'Autre extérieur',d:'Précisez à l\'étape 5'}
+  ],
+  int:[
+    {id:'plafond',ic:'ceiling',t:'Plafond haut',d:'Peinture, faux plafond'},
+    {id:'escalier',ic:'stairs',t:'Cage d\'escalier',d:'Peinture, rénovation'},
+    {id:'hall',ic:'hall',t:'Hall / grand volume',d:'Entrepôt, église, salle'},
+    {id:'elec',ic:'bulb',t:'Éclairage / réseaux',d:'Électricité, ventilation'},
+    {id:'autre_int',ic:'plus',t:'Autre intérieur',d:'Précisez à l\'étape 5'}
+  ]
+};
+const ALL_PROJ=[...PROJECTS.ext,...PROJECTS.int];
+const BUILDINGS=['Maison individuelle','Petit immeuble (≤ R+4)','Grand immeuble (R+5 et +)','Local commercial / industriel','Bâtiment ancien / classé'];
+const GROUNDS=['Jardin / terrain privé','Cour intérieure','Trottoir / voie publique','Je ne sais pas'];
+const CONSTRAINTS=['Sol en pente','Accès étroit','Véranda / toit en contrebas','Arbres','Câbles / lignes électriques','Aucune'];
+const SERVICES=[
+  {id:'seule',t:'Location seule',d:'Retrait au dépôt, vous montez'},
+  {id:'livraison',t:'Location + livraison',d:'On livre et on reprend, vous montez'},
+  {id:'cle',t:'Clé en main',d:'Livraison, montage, démontage'}
+];
+const svcLabel=id=>(SERVICES.find(s=>s.id===id)||{}).t||'';
+
+const state={loc:'ext',projects:new Set(),building:'',grounds:[''],constraints:new Set(),service:'cle',lat:null,lon:null};
+
+function optBtn(label,{icon,sub,pressed}={}){
+  const b=document.createElement('button');b.type='button';b.className='opt';b.setAttribute('aria-pressed',pressed?'true':'false');
+  if(icon)b.insertAdjacentHTML('beforeend',ico(icon));
+  const t=document.createElement('b');t.textContent=label;b.append(t);
+  if(sub){const s=document.createElement('small');s.textContent=sub;b.append(s)}
+  return b;
+}
+function renderProjects(){
+  const box=$('#projOpts');box.innerHTML='';
+  PROJECTS[state.loc].forEach(p=>{
+    const b=optBtn(p.t,{icon:p.ic,sub:p.d,pressed:state.projects.has(p.id)});
+    b.onclick=()=>{state.projects.has(p.id)?state.projects.delete(p.id):state.projects.add(p.id);renderProjects();$('#err2').textContent='';update()};
+    box.append(b);
+  });
+  $$('.tabs button').forEach(t=>t.setAttribute('aria-pressed',t.dataset.loc===state.loc));
+}
+$$('.tabs button').forEach(t=>t.onclick=()=>{state.loc=t.dataset.loc;renderProjects()});
+function renderSingle(sel,list,key){
+  const box=$(sel);box.innerHTML='';
+  list.forEach(v=>{const b=optBtn(v,{pressed:state[key]===v});b.onclick=()=>{state[key]=state[key]===v?'':v;renderSingle(sel,list,key);update()};box.append(b)});
+}
+function renderMulti(sel,list,key){
+  const box=$(sel);box.innerHTML='';
+  list.forEach(v=>{const b=optBtn(v,{pressed:state[key].has(v)});b.onclick=()=>{
+    if(v==='Aucune'){state[key].clear();state[key].add(v)}else{state[key].delete('Aucune');state[key].has(v)?state[key].delete(v):state[key].add(v)}
+    renderMulti(sel,list,key);update()};box.append(b)});
+}
+function nbFaces(){return parseInt($('#faces').value,10)||1}
+function renderGrounds(){
+  const n=nbFaces();
+  state.grounds=Array.from({length:n},(_,i)=>state.grounds[i]||'');
+  $('#groundLbl').textContent=n>1?'Où sera posé l\'échafaudage, façade par façade ?':'Où sera posé l\'échafaudage ?';
+  const box=$('#groundOpts');box.innerHTML='';
+  state.grounds.forEach((g,i)=>{
+    const wrap=document.createElement('div');wrap.className='face-row';
+    if(n>1){const t=document.createElement('div');t.className='face-lbl';t.textContent='Façade '+(i+1);wrap.append(t)}
+    const seg=document.createElement('div');seg.className='seg';
+    GROUNDS.forEach(v=>{const b=optBtn(v,{pressed:g===v});b.onclick=()=>{state.grounds[i]=state.grounds[i]===v?'':v;renderGrounds();update()};seg.append(b)});
+    wrap.append(seg);box.append(wrap);
+  });
+}
+$('#faces').addEventListener('change',()=>{renderGrounds();update()});
+function renderServices(){
+  const box=$('#serviceOpts');box.innerHTML='';
+  SERVICES.forEach(s=>{const b=optBtn(s.t,{sub:s.d,pressed:state.service===s.id});b.onclick=()=>{state.service=s.id;renderServices();update()};box.append(b)});
+}
+function groundSummary(){
+  if(state.grounds.length===1)return state.grounds[0];
+  return state.grounds.map((g,i)=>'Façade '+(i+1)+' : '+(g||'non précisé')).join('\n');
+}
+function renderAll(){renderProjects();renderSingle('#bldOpts',BUILDINGS,'building');renderGrounds();renderMulti('#constrOpts',CONSTRAINTS,'constraints');renderServices()}
+renderAll();
+
+/* Choix de formule depuis la section Formules */
+$$('[data-plan]').forEach(b=>b.onclick=()=>{state.service=b.dataset.plan;renderServices();update();$('#devis').scrollIntoView({behavior:'smooth'})});
+
+/* ---------- Navigation ---------- */
+const steps=$$('.step');const N=6;let cur=0;
+function show(i,scroll=true){
+  cur=i;steps.forEach((s,k)=>s.classList.toggle('active',k===i));
+  const done=i>=N;
+  $('#actions').style.display=done?'none':'';
+  $('#prev').style.visibility=i===0?'hidden':'visible';
+  $('#next').textContent=i===N-1?'Recevoir mon devis →':'Continuer →';
+  $$('#dots i').forEach((d,k)=>{d.className=done||k<i?'is-done':k===i?'is-cur':''});
+  $('#stepName').textContent=done?'Demande envoyée':'Étape '+(i+1)+' · '+steps[i].dataset.name;
+  $('#stepPct').textContent=done?'':(i===0?'≈ 3 min':'≈ '+Math.max(1,Math.round((N-i)*0.5))+' min restante'+((N-i)*0.5>1.5?'s':''));
+  if(i===N-1)buildSummary();
+  update();
+  if(i===0&&map)setTimeout(()=>map.invalidateSize(),60);
+  if(scroll){const top=$('#f').getBoundingClientRect().top;if(top<0||top>window.innerHeight*0.6)$('#f').scrollIntoView({behavior:'smooth',block:'start'})}
+}
+function validate(i){
+  if(i===0){const a=$('#address');const ok=a.value.trim().length>=6;a.classList.toggle('invalid',!ok);if(!ok)a.focus();return ok}
+  if(i===1){if(!state.projects.size){$('#err2').textContent='Choisissez au moins un type de travaux.';return false}return true}
+  if(i===N-1){
+    let ok=true;
+    ['#name','#phone','#email'].forEach(s=>{const el=$(s);let v=el.value.trim().length>1;if(s==='#email')v=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());if(s==='#phone')v=el.value.replace(/\D/g,'').length>=9;el.classList.toggle('invalid',!v);if(!v)ok=false});
+    if(!ok){$('#err6').textContent='Merci de compléter vos coordonnées.';return false}
+    if(!$('#consent').checked){$('#err6').textContent='Merci de cocher la case d\'accord.';return false}
+    $('#err6').textContent='';return true;
+  }
+  return true;
+}
+$('#next').onclick=()=>{if(!validate(cur))return;if(cur===N-1){submit();return}show(cur+1)};
+$('#prev').onclick=()=>{if(cur>0)show(cur-1)};
+document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(g)show(+g.dataset.goto)});
+$('#f').addEventListener('input',e=>{if(e.target.classList)e.target.classList.remove('invalid');update()});
+$('#f').addEventListener('change',update);
+$('#f').addEventListener('submit',e=>e.preventDefault());
+
+/* ---------- Dimensionnement ---------- */
+function compute(){
+  const floors=parseFloat($('#floors').value);
+  let h=parseFloat($('#height').value);
+  if(!(h>0)&&floors>=0)h=(floors+1)*3+(state.projects.has('toiture')||state.projects.has('cheminee')?1.5:0);
+  const L=parseFloat($('#length').value);
+  const isInt=[...state.projects].some(p=>PROJECTS.int.some(x=>x.id===p));
+  const isExt=[...state.projects].some(p=>PROJECTS.ext.some(x=>x.id===p));
+  const surf=(h>0&&L>0)?Math.ceil(L*(h+1)):null;
+  let type;
+  if(isInt&&!isExt)type=(h>0&&h>8)?'Multidirectionnel':'Roulant';
+  else if(h>0&&h<=4&&L>0&&L<=4)type='Roulant';
+  else if(state.building.includes('ancien')||state.constraints.has('Sol en pente')||state.projects.has('toiture'))type='Multidirectionnel';
+  else type='De façade';
+  const weeks=parseFloat($('#duration').value)||null;
+  let budget=null;
+  if(CONFIG.showBudget&&state.service==='cle'&&surf&&type!=='Roulant'){
+    const months=Math.max(CONFIG.minMonths,(weeks||4)/4.33);
+    const r=v=>Math.round(v/50)*50;
+    budget=[r(surf*CONFIG.priceCleEnMain[0]*months),r(surf*CONFIG.priceCleEnMain[1]*months)];
+  }
+  const alerts=[];
+  const onRoad=state.grounds.map((g,i)=>g==='Trottoir / voie publique'?i+1:0).filter(Boolean);
+  if(onRoad.length)alerts.push('Pose sur voie publique'+(state.grounds.length>1?' (façade'+(onRoad.length>1?'s ':' ')+onRoad.join(', ')+')':'')+' : autorisation de voirie à demander en mairie, 2 à 4 semaines d\'instruction en général. On vous accompagne.');
+  if(state.constraints.has('Câbles / lignes électriques'))alerts.push('Lignes électriques à proximité : une déclaration auprès du gestionnaire de réseau peut être nécessaire.');
+  if(state.projects.has('toiture'))alerts.push('Travaux de toiture : protection en bord de toit à prévoir (garde-corps, filet).');
+  if(state.grounds.some(g=>!g||g==='Je ne sais pas'))alerts.push('Emplacement de pose à confirmer avec vous (échange ou photos).');
+  return {h,L,surf,type,weeks,budget,alerts};
+}
+const fmtEur=n=>n.toLocaleString('fr-FR')+' €';
+function durLabel(){const d=$('#duration');return d.value?d.options[d.selectedIndex].text:''}
+
+/* Panneau d'estimation en direct */
+function drawArt(c){
+  const svg=$('#liveArt');const H=c.h>0?Math.min(c.h,24):9,Lm=c.L>0?Math.min(c.L,40):14;
+  const maxW=180,maxH=118;const sc=Math.min(maxW/Lm,maxH/(H+1.5));
+  const w=Lm*sc,h=H*sc,x0=(220-w)/2,y0=136-h;
+  const lev=Math.max(1,Math.round(H/2)),bays=Math.max(1,Math.round(Lm/2.5));
+  let s=`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="#2a3a5c" rx="2"/>`;
+  for(let i=0;i<=bays;i++){const x=x0+i*w/bays;s+=`<line x1="${x}" y1="${y0-6}" x2="${x}" y2="136" stroke="#ffb800" stroke-width="2"/>`}
+  for(let j=1;j<=lev;j++){const y=136-j*h/lev;s+=`<line x1="${x0-4}" y1="${y}" x2="${x0+w+4}" y2="${y}" stroke="#fff" stroke-width="2"/>`}
+  s+=`<rect x="0" y="136" width="220" height="5" fill="#ffb800"/>`;
+  s+=`<text x="${x0+w/2}" y="149" text-anchor="middle" fill="#aeb6ca" font-size="9" font-family="Inter,sans-serif">${c.L>0?esc(String(c.L).replace('.',','))+' m':'longueur ?'}</text>`;
+  s+=`<text x="${x0-8}" y="${y0+h/2}" text-anchor="end" fill="#aeb6ca" font-size="9" font-family="Inter,sans-serif">${c.h>0?esc(String(c.h).replace('.',','))+' m':'h ?'}</text>`;
+  svg.innerHTML=s;
+}
+function update(){
+  const c=compute();
+  $('#lSurf').textContent=c.surf?c.surf+' m²':'—';
+  $('#lHeight').textContent=c.h>0?String(c.h).replace('.',',')+' m':'—';
+  $('#lLen').textContent=c.L>0?String(c.L).replace('.',',')+' m':'—';
+  $('#lType').textContent=state.projects.size?c.type:'—';
+  $('#lDur').textContent=durLabel()||'—';
+  const bb=$('#lBudgetBox');
+  if(!CONFIG.showBudget){bb.style.display='none'}
+  else if(state.service!=='cle'){$('#lBudget').textContent='Sur devis';$('#lBudgetNote').textContent='Le budget en ligne est calculé pour la formule clé en main.'}
+  else if(c.budget){$('#lBudget').textContent=fmtEur(c.budget[0])+' – '+fmtEur(c.budget[1]);$('#lBudgetNote').textContent='HT, '+(c.weeks&&c.weeks>4?'sur '+durLabel().toLowerCase():'pour 1 mois')+', livraison, montage et démontage compris'}
+  else if(c.type==='Roulant'&&c.surf){$('#lBudget').textContent='Sur devis';$('#lBudgetNote').textContent='Échafaudage roulant : tarif à la journée ou à la semaine.'}
+  else{$('#lBudget').textContent='—';$('#lBudgetNote').textContent='Renseignez hauteur et longueur'}
+  drawArt(c);
+  const ml=$('#mlive');ml.innerHTML='';
+  if(c.surf&&cur<N-1){
+    const add=(k,v)=>{const sp=document.createElement('span');sp.append(document.createTextNode(k+' '));const b=document.createElement('b');b.textContent=v;sp.append(b);ml.append(sp)};
+    add('Surface',c.surf+' m²');
+    if(c.budget)add('Budget',(c.budget[0]/1000).toLocaleString('fr-FR',{maximumFractionDigits:1})+'–'+(c.budget[1]/1000).toLocaleString('fr-FR',{maximumFractionDigits:1})+' k€ HT');
+    else if(state.projects.size)add('Matériel',c.type);
+  }
+  ml.classList.toggle('show',ml.childNodes.length>0);
+}
+
+function summaryRows(){
+  const projs=[...state.projects].map(id=>ALL_PROJ.find(p=>p.id===id)?.t).filter(Boolean).join(', ');
+  const c=compute();
+  return [
+    ['Adresse',[$('#address').value.trim(),$('#addr2').value.trim()].filter(Boolean).join(' — ')],
+    ['Position GPS',state.lat?state.lat+', '+state.lon:''],
+    ['Client',$('#clientType').value],
+    ['Travaux',projs],
+    ['Bâtiment',state.building],
+    ['Étages',$('#floors').value],
+    ['Hauteur',c.h>0?c.h+' m':''],
+    ['Longueur',$('#length').value?$('#length').value+' m ('+nbFaces()+' façade'+(nbFaces()>1?'s':'')+')':''],
+    ['Pose sur',groundSummary()],
+    ['Contraintes',[...state.constraints].join(', ')],
+    ['Début',$('#start').value?new Date($('#start').value+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):''],
+    ['Durée',durLabel()],
+    ['Formule',svcLabel(state.service)],
+    ['Description',$('#desc').value.trim()]
+  ].filter(r=>r[1]);
+}
+function buildSummary(){
+  const c=compute();
+  $('#kSurf').textContent=c.surf?c.surf+' m²':'À préciser';
+  $('#kHeight').textContent=c.h>0?c.h+' m':'À préciser';
+  $('#kType').textContent=c.type;
+  if(c.budget){$('#kBudget').textContent=(c.budget[0]/1000).toLocaleString('fr-FR',{maximumFractionDigits:1})+'–'+(c.budget[1]/1000).toLocaleString('fr-FR',{maximumFractionDigits:1})+' k€';$('#kBudgetLbl').textContent='Budget indicatif HT (clé en main)'}
+  else{$('#kBudget').textContent='Sur devis';$('#kBudgetLbl').textContent='Budget'}
+  const ab=$('#kAlerts');ab.innerHTML='';c.alerts.forEach(a=>{const d=document.createElement('div');d.className='alert';d.textContent='⚠️ '+a;ab.append(d)});
+  const dl=$('#recap');dl.innerHTML='';
+  summaryRows().forEach(([k,v])=>{const dt=document.createElement('dt');dt.textContent=k;const dd=document.createElement('dd');dd.textContent=v;dl.append(dt,dd)});
+}
+/* Rappel délai si début proche */
+$('#start').addEventListener('change',()=>{
+  const d=new Date($('#start').value+'T12:00');const days=(d-new Date())/864e5;
+  $('#startHint').textContent=days<21&&state.grounds.includes('Trottoir / voie publique')?'⚠️ Délai court si une autorisation de voirie est nécessaire.':days<14?'Délai court : nous vous confirmons la disponibilité rapidement.':'';
+});
+
+/* ---------- Envoi ---------- */
+async function submit(){
+  const c=compute();
+  const payload={
+    createdAt:new Date().toISOString(),
+    contact:{name:$('#name').value.trim(),company:$('#company').value.trim(),phone:$('#phone').value.trim(),email:$('#email').value.trim(),clientType:$('#clientType').value},
+    address:$('#address').value.trim(),gps:state.lat?{lat:state.lat,lon:state.lon}:null,address2:$('#addr2').value.trim(),
+    projects:[...state.projects],building:state.building,floors:$('#floors').value,height:c.h||null,length:$('#length').value||null,faces:nbFaces(),
+    grounds:state.grounds,constraints:[...state.constraints],start:$('#start').value,durationWeeks:$('#duration').value,service:state.service,
+    website:$('#website').value,description:$('#desc').value.trim(),estimate:{surfaceM2:c.surf,type:c.type,budgetHT:c.budget,alerts:c.alerts},status:'nouveau'
+  };
+  const btn=$('#next');btn.disabled=true;btn.textContent='Envoi…';
+  const txt=['DEMANDE DE DEVIS ÉCHAFAUDAGE','',...summaryRows().map(([k,v])=>k+' : '+v),'',
+    'Estimation : '+(c.surf?c.surf+' m²':'surface à préciser')+' · '+c.type+(c.budget?' · '+fmtEur(c.budget[0])+' – '+fmtEur(c.budget[1])+' HT':''),'',
+    'Contact : '+[payload.contact.name,payload.contact.company,payload.contact.phone,payload.contact.email].filter(Boolean).join(' · ')].join('\n');
+  let saved=false;
+  try{
+    if(CONFIG.endpoint){
+      const mail={
+        _subject:'Devis échafaudage : '+payload.contact.name+' – '+payload.address.slice(0,60),
+        _gotcha:$('#website').value,
+        nom:payload.contact.name,entreprise:payload.contact.company,telephone:payload.contact.phone,email:payload.contact.email,profil:payload.contact.clientType,
+        adresse:[payload.address,payload.address2].filter(Boolean).join(' — '),
+        carte:payload.gps?'https://www.google.com/maps?q='+payload.gps.lat+','+payload.gps.lon:'',
+        recapitulatif:txt
+      };
+      const r=await fetch(CONFIG.endpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(mail)});
+      saved=r.ok;
+    }
+  }catch(e){saved=false}
+  btn.disabled=false;
+  $('#copyText').textContent=txt;
+  $('#copyBox').style.display=saved?'none':'block';
+  $('#doneMsg').textContent=saved?'Merci ! Votre demande est bien enregistrée. Nous revenons vers vous rapidement avec votre devis.':'La demande n\'a pas pu être envoyée. Copiez le récapitulatif ci-dessous et envoyez-le-nous par e-mail, ou réessayez dans un instant.';
+  show(N);
+}
+$('#copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText($('#copyText').textContent);$('#copyBtn').textContent='Copié ✓'}catch(e){$('#copyBtn').textContent='Sélectionnez le texte pour le copier'}};
+$('#restart').onclick=()=>{$('#f').reset();state.projects.clear();state.constraints.clear();state.building='';state.grounds=[''];state.service='cle';state.loc='ext';state.lat=state.lon=null;
+  if(marker&&map){map.removeLayer(marker);marker=null;map.setView([46.6,2.4],5)}renderAll();update();show(0)};
+
+/* ---------- Carte & localisation ---------- */
+const GEO=['https://data.geopf.fr/geocodage','https://api-adresse.data.gouv.fr'];
+async function geoFetch(path){
+  for(const base of GEO){try{const r=await fetch(base+path);if(r.ok)return await r.json()}catch(e){}}
+  throw new Error('geocodage indisponible');
+}
+const IGN=l=>`https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal&TILEMATRIXSET=PM&LAYER=${l}&FORMAT=${l.startsWith('ORTHO')?'image/jpeg':'image/png'}&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}`;
+let map=null,marker=null,layers={},measureLine=null,measurePts=[],measureMarkers=[],measuring=false,tileErr=0,tileOk=0;
+
+function pinIcon(){return L.divIcon({className:'',iconSize:[30,42],iconAnchor:[15,41],html:'<svg width="30" height="42" viewBox="0 0 30 42" style="filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))"><path d="M15 1C7.3 1 1 7.2 1 14.9 1 25.3 15 41 15 41s14-15.7 14-26.1C29 7.2 22.7 1 15 1z" fill="#0e1a30" stroke="#fff" stroke-width="2"/><circle cx="15" cy="15" r="5.5" fill="#ffb800"/></svg>'})}
+function mapOff(){$('#mapOff').classList.add('show');$('#measureBox').style.display='none';$('#mapHint').style.display='none'}
+function initMap(){
+  if(!window.L){mapOff();return}
+  map=L.map('map',{scrollWheelZoom:false}).setView([46.6,2.4],5);
+  layers.sat=L.tileLayer(IGN('ORTHOIMAGERY.ORTHOPHOTOS'),{maxZoom:21,maxNativeZoom:19,attribution:'© IGN – Géoplateforme'});
+  layers.plan=L.tileLayer(IGN('GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2'),{maxZoom:21,maxNativeZoom:19,attribution:'© IGN – Géoplateforme'});
+  Object.values(layers).forEach(l=>{l.on('tileerror',()=>{tileErr++;if(tileErr>=4&&tileOk===0)mapOff()});l.on('tileload',()=>{tileOk++})});
+  layers.sat.addTo(map);
+  map.on('click',e=>{if(measuring){addMeasurePt(e.latlng);return}setPoint(e.latlng.lat,e.latlng.lng,{reverse:true,zoom:false})});
+  setTimeout(()=>map.invalidateSize(),50);
+}
+$$('.layer-toggle button').forEach(b=>b.onclick=()=>{
+  if(!map)return;const k=b.dataset.layer;Object.entries(layers).forEach(([n,l])=>{n===k?l.addTo(map):map.removeLayer(l)});
+  $$('.layer-toggle button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+});
+function setPoint(lat,lon,{reverse=false,zoom=true}={}){
+  state.lat=+lat.toFixed(6);state.lon=+lon.toFixed(6);
+  if(!map)return;
+  if(!marker){marker=L.marker([lat,lon],{draggable:true,icon:pinIcon(),autoPan:true}).addTo(map);
+    marker.on('dragend',()=>{const p=marker.getLatLng();setPoint(p.lat,p.lng,{reverse:true,zoom:false})});}
+  else marker.setLatLng([lat,lon]);
+  if(zoom)map.setView([lat,lon],19);
+  if(reverse)reverseGeocode(lat,lon);
+}
+async function reverseGeocode(lat,lon,msgEl=$('#locateMsg')){
+  try{
+    const j=await geoFetch(`/reverse?lon=${lon}&lat=${lat}&limit=1`);
+    const f=j.features&&j.features[0];
+    if(f){$('#address').value=f.properties.label;$('#heroAddr').value=f.properties.label;$('#address').classList.remove('invalid');msgEl.textContent='✓ Adresse trouvée : '+f.properties.label}
+    return f;
+  }catch(e){msgEl.textContent='Position enregistrée. Précisez l\'adresse.'}
+}
+function locate(msgEl,after){
+  if(!navigator.geolocation){msgEl.textContent='Localisation indisponible sur cet appareil : saisissez l\'adresse.';return}
+  msgEl.textContent='Recherche de votre position…';
+  navigator.geolocation.getCurrentPosition(
+    p=>{setPoint(p.coords.latitude,p.coords.longitude);reverseGeocode(p.coords.latitude,p.coords.longitude,msgEl).then(()=>after&&after());
+        $('#locateMsg').textContent='Position trouvée (précision ~'+Math.round(p.coords.accuracy)+' m). Ajustez le repère si besoin.'},
+    err=>{msgEl.textContent=err.code===1?'Localisation refusée : saisissez l\'adresse.':'Position introuvable : saisissez l\'adresse.'},
+    {enableHighAccuracy:true,timeout:12000,maximumAge:0}
+  );
+}
+$('#locateBtn').onclick=()=>locate($('#locateMsg'));
+$('#heroLocate').onclick=()=>locate($('#heroMsg'),()=>{show(0,false);$('#devis').scrollIntoView({behavior:'smooth'})});
+
+/* Autocomplétion (réutilisée dans le hero et le formulaire) */
+function attachAc(input,list,onPick){
+  let timer=null,items=[],idx=-1,seq=0;
+  const close=()=>{list.classList.remove('show');input.setAttribute('aria-expanded','false');idx=-1};
+  const render=()=>{
+    list.innerHTML='';
+    items.forEach((f,i)=>{const li=document.createElement('li');li.setAttribute('role','option');li.setAttribute('aria-selected',i===idx);
+      li.textContent=f.properties.name;const s=document.createElement('small');s.textContent=[f.properties.postcode,f.properties.city].filter(Boolean).join(' ');li.append(s);
+      li.onmousedown=e=>{e.preventDefault();pick(i)};list.append(li)});
+    list.classList.toggle('show',items.length>0);input.setAttribute('aria-expanded',items.length>0);
+  };
+  const pick=i=>{const f=items[i];if(!f)return;input.value=f.properties.label;close();onPick(f)};
+  const search=async(q,auto)=>{const s=++seq;try{const j=await geoFetch(`/search?q=${encodeURIComponent(q)}&limit=5&autocomplete=1`);if(s!==seq)return;items=j.features||[];idx=-1;if(auto){if(items.length)pick(0);return}if(document.activeElement===input)render()}catch(e){items=[];close()}};
+  input.addEventListener('input',()=>{clearTimeout(timer);const q=input.value.trim();if(q.length<4){close();return}timer=setTimeout(()=>search(q),250)});
+  input.addEventListener('keydown',e=>{
+    if(!list.classList.contains('show'))return;
+    if(e.key==='ArrowDown'){idx=Math.min(idx+1,items.length-1);render();e.preventDefault()}
+    else if(e.key==='ArrowUp'){idx=Math.max(idx-1,0);render();e.preventDefault()}
+    else if(e.key==='Enter'){e.preventDefault();e.stopPropagation();pick(idx<0?0:idx)}
+    else if(e.key==='Escape')close();
+  });
+  input.addEventListener('blur',()=>setTimeout(close,120));
+  return {search:q=>search(q,true),hasOpen:()=>list.classList.contains('show')};
+}
+const placeFeature=f=>{const [lon,lat]=f.geometry.coordinates;setPoint(lat,lon);$('#address').value=f.properties.label;$('#address').classList.remove('invalid');$('#locateMsg').textContent='✓ Adresse localisée sur la carte.'};
+const formAc=attachAc($('#address'),$('#acList'),placeFeature);
+let heroPicked=false;
+attachAc($('#heroAddr'),$('#heroAc'),f=>{heroPicked=true;placeFeature(f);goDevis()});
+function goDevis(){show(0,false);$('#devis').scrollIntoView({behavior:'smooth'});setTimeout(()=>map&&map.invalidateSize(),400)}
+$('#heroForm').addEventListener('submit',e=>{
+  e.preventDefault();const v=$('#heroAddr').value.trim();
+  if(v&&!heroPicked){$('#address').value=v;formAc.search(v)}
+  heroPicked=false;goDevis();
+});
+
+/* Mesure de façade */
+function fmt(m){return m<10?m.toFixed(1).replace('.',',')+' m':Math.round(m)+' m'}
+function measureTotal(){let d=0;for(let i=1;i<measurePts.length;i++)d+=map.distance(measurePts[i-1],measurePts[i]);return d}
+function refreshMeasure(){
+  if(measureLine)map.removeLayer(measureLine);
+  measureLine=measurePts.length>1?L.polyline(measurePts,{color:'#ffb800',weight:5,opacity:.95}).addTo(map):null;
+  const d=measureTotal();$('#measureVal').textContent=fmt(d);$('#measureUse').disabled=d<1;
+  $('#measureUse').textContent=d>=1?'Utiliser '+fmt(d):'Utiliser';
+}
+function addMeasurePt(ll){measurePts.push(ll);measureMarkers.push(L.marker(ll,{icon:L.divIcon({className:'',html:'<div class="vtx"></div>',iconSize:[14,14],iconAnchor:[7,7]}),interactive:false}).addTo(map));refreshMeasure()}
+function stopMeasure(){measuring=false;$('#measureBox').classList.remove('active');$('#map').classList.remove('measuring');measureMarkers.forEach(m=>map.removeLayer(m));measureMarkers=[];measurePts=[];refreshMeasure()}
+$('#measureBtn').onclick=()=>{
+  if(!map)return;measuring=true;$('#measureBox').classList.add('active');$('#map').classList.add('measuring');
+  $$('.layer-toggle button')[0].click();
+  if(marker&&map.getZoom()<18)map.setView(marker.getLatLng(),19);
+};
+$('#measureUndo').onclick=()=>{measurePts.pop();const m=measureMarkers.pop();if(m)map.removeLayer(m);refreshMeasure()};
+$('#measureCancel').onclick=stopMeasure;
+$('#measureUse').onclick=()=>{const d=measureTotal();$('#length').value=Math.round(d*2)/2;const h=$('#mapHint');h.textContent='✓ Façade mesurée : '+fmt(d)+' (reporté à l\'étape Structure).';h.classList.add('ok-msg');stopMeasure();update()};
+
+
+initMap();
+renderAll();update();show(0,false);
+})();
+</script>
+</body>
+</html>
