@@ -249,3 +249,61 @@ a.aud-item:hover{background:var(--yel-soft)}
   .wiz.onepage .step.active+.step.active{margin-top:28px;padding-top:28px;border-top:1px solid var(--line)}
   .wiz.onepage .step[data-name="Estimation et rappel"]>h3,.wiz.onepage .estimate{display:none}
 }
+
+/* ===== Pages de contenu (SEO) ===== */
+.page-hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.page-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 420px at 90% 10%,rgba(255,184,0,.14),transparent 60%)}
+.page-hero .wrap{position:relative;padding-top:40px;padding-bottom:48px}
+.page-hero h1{font-size:clamp(40px,6.4vw,72px);text-transform:uppercase;max-width:900px;margin-top:10px}
+.page-hero h1 em{font-style:normal;color:var(--yel)}
+.page-hero .sub{font-size:clamp(17px,2vw,19px);color:#cfd5e4;margin:16px 0 24px;max-width:720px}
+.page-hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.crumbs{font-size:14px;color:#aeb6ca}
+.crumbs a{color:#cfd5e4;text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.page-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;align-items:start}
+@media (max-width:960px){.page-grid{grid-template-columns:1fr}}
+.prose{font-size:17px;color:var(--ink-2);max-width:760px}
+.prose h2{font-size:clamp(28px,3.6vw,38px);text-transform:uppercase;color:var(--ink);margin:44px 0 12px}
+.prose h2:first-child{margin-top:0}
+.prose h3{font-size:24px;text-transform:uppercase;color:var(--ink);margin:26px 0 8px}
+.prose p{margin:0 0 14px}
+.prose ul,.prose ol{margin:0 0 16px;padding-left:22px}
+.prose li{margin-bottom:6px}
+.prose a{color:var(--navy);font-weight:600;text-decoration-color:var(--yel);text-decoration-thickness:2px;text-underline-offset:3px}
+.prose strong{color:var(--ink)}
+.prose .note{background:var(--yel-soft);border-left:4px solid var(--yel);border-radius:10px;padding:14px 16px;margin:18px 0;color:var(--ink)}
+.tbl{width:100%;border-collapse:collapse;margin:8px 0 20px;font-size:15.5px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tbl th,.tbl td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{background:#eceae3;color:var(--ink);font-weight:700}
+.tbl tr:last-child td{border-bottom:0}
+.tbl-wrap{overflow-x:auto}
+.side-cta{position:sticky;top:88px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow)}
+.side-cta h2{font-size:28px;text-transform:uppercase;margin-bottom:8px}
+.side-cta p{color:var(--ink-2);font-size:15px;margin:0 0 14px}
+.side-cta ul{list-style:none;padding:0;margin:0 0 18px;font-size:15px}
+.side-cta li{padding:6px 0 6px 26px;position:relative}
+.side-cta li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:700}
+.side-cta .btn{width:100%}
+.side-cta .alt{display:block;text-align:center;margin-top:12px;font-size:14px;color:var(--ink-2)}
+@media (max-width:960px){.side-cta{position:static}}
+.links-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.link-card{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;text-decoration:none;transition:box-shadow .15s,transform .15s}
+.link-card:hover{box-shadow:var(--shadow);transform:translateY(-1px)}
+.link-card b{font-family:var(--head);font-size:22px;text-transform:uppercase;display:block;line-height:1.1;margin-bottom:4px;color:var(--ink)}
+.link-card span{color:var(--ink-2);font-size:14.5px}
+.link-card i{font-style:normal;color:#b38200;font-weight:700;font-size:14px;display:block;margin-top:8px}
+
+/* Pied de page enrichi */
+footer .foot-cols{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px;padding-top:36px;padding-bottom:20px}
+footer .foot-cols b{display:block;color:#fff;font-weight:700;margin-bottom:10px}
+footer .foot-cols ul{list-style:none;margin:0;padding:0}
+footer .foot-cols li{margin-bottom:7px}
+footer .foot-cols a{color:#cfd5e4;text-decoration:none}
+footer .foot-cols a:hover{color:#fff;text-decoration:underline}
+footer .foot-cols p{margin:8px 0 0}
+footer .foot-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:16px;padding-bottom:24px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px}
+footer .foot-bottom a{color:#aeb6ca}
+@media (max-width:760px){footer .foot-cols{grid-template-columns:1fr}}
+.legal-ph{background:#fff1c2;padding:0 4px;border-radius:4px;color:#7a5600;font-weight:600}
+@media (min-width:1100px){.links-grid.five{grid-template-columns:repeat(5,1fr)}}
